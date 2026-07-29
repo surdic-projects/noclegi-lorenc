@@ -1,0 +1,18 @@
+node_modules
+.next
+.git
+.gitignore
+.env*
+!.env.example
+README.md
+*.log
+dev.log
+.vscode
+.idea
+.claude
+.DS_Store
+Thumbs.db
+next-env.d.ts
+
+# Source photos — already copied into public/photos during authoring, no need to ship them again.
+zdjecia

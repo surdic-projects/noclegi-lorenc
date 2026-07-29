@@ -1,0 +1,11 @@
+{
+  "name": "noclegi-lorenc",
+  "port": 3000,
+  "env": {
+    "NODE_ENV": "production"
+  },
+  "resources": {
+    "memory": "512m",
+    "cpus": 1
+  }
+}
