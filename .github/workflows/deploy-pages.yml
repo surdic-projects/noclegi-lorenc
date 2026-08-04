@@ -32,12 +32,11 @@ jobs:
 
       - name: Build static site
         env:
-          # Project page URL is https://<user>.github.io/<repo>/ so the app
-          # must be served under /<repo>. Override with the repo variable
-          # NEXT_PUBLIC_BASE_PATH (set to "") for user/org pages or a custom
-          # domain. Used by both next.config.ts (basePath) and lib/asset.ts
-          # (public asset URLs).
-          NEXT_PUBLIC_BASE_PATH: ${{ vars.NEXT_PUBLIC_BASE_PATH || '/noclegi-lorenc' }}
+          # Empty for the custom domain (zawoznoclegi.net) which serves from
+          # the root. Set the repo variable NEXT_PUBLIC_BASE_PATH to a subpath
+          # like "/noclegi-lorenc" if you ever switch back to project pages.
+          # Used by both next.config.ts (basePath) and lib/asset.ts.
+          NEXT_PUBLIC_BASE_PATH: ${{ vars.NEXT_PUBLIC_BASE_PATH }}
         run: npm run build
 
       - name: Upload artifact

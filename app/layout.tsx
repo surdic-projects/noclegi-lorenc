@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://noclegi-lorenc.pl"),
+  metadataBase: new URL(site.url),
   title: {
     default: "Noclegi Jolanta i Adam Lorenc — Zawóz, Bieszczady",
     template: "%s · Noclegi Lorenc",

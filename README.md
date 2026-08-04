@@ -89,7 +89,7 @@ To add a fourth language, extend `site.locales`, add the new entries in `lib/i18
 
 ## Booking form
 
-The form (`components/BookingForm.tsx`) currently opens the user's mail client with a pre-filled inquiry to `kontakt@noclegi-lorenc.pl`. When you have a backend or service like Resend, Formspree, or Plunk, replace the `onSubmit` body with a `fetch('/api/inquiry', ...)` call.
+The form (`components/BookingForm.tsx`) opens the user's mail client with a pre-filled inquiry to `site.email` (currently `noclegilorenc@gmail.com`). When you have a backend or service like Resend, Formspree, or Plunk, replace the `onSubmit` body with a `fetch('/api/inquiry', ...)` call.
 
 ## Deployment
 
@@ -100,9 +100,9 @@ The site is exported as fully static HTML (`output: "export"` in `next.config.ts
 1. In the repo: **Settings → Pages → Source: GitHub Actions**.
 2. Push to `main`. The workflow builds the site and publishes it to `https://<user>.github.io/<repo>/`.
 
-### Custom domain / user pages
+### Custom domain
 
-By default the workflow serves the app under `/noclegi-lorenc` (matches the repo name for project-page URLs). If you attach a custom domain or move to a user/org page, add a repo variable `NEXT_PUBLIC_BASE_PATH` set to an empty string.
+The site is served on **zawoznoclegi.net** — enforced by `public/CNAME`. If you ever switch back to project-page URLs (`https://<user>.github.io/<repo>/`), delete `public/CNAME` and add a repo variable `NEXT_PUBLIC_BASE_PATH` set to `/<repo>`.
 
 ### Local static build
 

@@ -1,8 +1,8 @@
 export const site = {
   name: "Noclegi Jolanta i Adam Lorenc",
   shortName: "Noclegi Lorenc",
-  domain: "noclegi-lorenc.pl",
-  url: "https://noclegi-lorenc.pl",
+  domain: "zawoznoclegi.net",
+  url: "https://zawoznoclegi.net",
   email: "noclegilorenc@gmail.com",
   phone: "+48 725 858 922",
   phoneRaw: "+48725858922",
