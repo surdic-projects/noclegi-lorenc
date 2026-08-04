@@ -14,9 +14,9 @@ export const dictionaries = {
     common: {
       learnMore: "Dowiedz się więcej",
       bookNow: "Zarezerwuj pobyt",
-      callUs: "Zadzwoń po dostępność",
+      callUs: "Zapytaj o dostępność",
       from: "od",
-      perNight: "/ noc",
+      perNight: "/ osoba / noc",
       guests: "gości",
       sqm: "m²",
       writeUs: "Napisz do nas",
@@ -33,7 +33,9 @@ export const dictionaries = {
       bath: "Prywatna łazienka",
       parking: "Parking",
       kitchen: "Wspólny aneks kuchenny",
+      privateKitchen: "Aneks kuchenny",
       heating: "Ogrzewanie",
+      ac: "Klimatyzacja",
       balcony: "Balkon",
       garden: "Dostęp do ogrodu",
       bbq: "Grill",
@@ -42,45 +44,45 @@ export const dictionaries = {
     home: {
       heroEyebrow: "Zawóz · Bieszczady · Jezioro Solińskie",
       heroTitle: "Twoje miejsce nad Soliną",
-      heroSubtitle:
-        "Rodzinne noclegi u Joli i Adama Lorenc — 4 pokoje i przestronny apartament w sercu Bieszczadów, 5 minut spacerem od jeziora.",
-      whyTitle: "Dlaczego warto u nas zamieszkać",
+      heroSubtitle: "Komfortowe pokoje i apartamenty nad Jeziorem Solińskim.",
+      whyTitle: "Dlaczego warto do nas przyjechać",
       whySubtitle:
-        "Sprawdzony przez setki gości komfort, gospodynie, którzy znają każdą leśną dróżkę, i miejsce, w którym po prostu chce się zostać dłużej.",
+        "Ciche, spokojne miejsce, dobra baza wypadowa oraz mili i pomocni właściciele.",
       reasons: [
         {
-          title: "5 minut do jeziora",
-          body: "Plaża, kajaki i rejsy statkiem — wszystko w zasięgu krótkiego spaceru z naszego progu.",
+          title: "10 minut do jeziora",
+          body: "10 minut pieszo do jeziora — wypożyczalnia sprzętu wodnego, plaża oraz kąpielisko.",
         },
         {
-          title: "Komfort dla rodzin",
-          body: "Przestronny apartament i pokój rodzinny, ogród z miejscem do zabawy i grillowania.",
+          title: "Komfort dla gości",
+          body: "Przestronne apartamenty, wygodne pokoje oraz ogród z miejscem do grillowania.",
         },
         {
-          title: "Gospodarze z pasją",
-          body: "Polecamy najlepsze szlaki, restauracje i ukryte zatoki — tak, jak doradzilibyśmy przyjaciołom.",
+          title: "Punkty gastronomiczne",
+          body: "W pobliżu restauracje i bary sezonowe z pysznym domowym jedzeniem.",
         },
         {
           title: "Spokojna okolica",
-          body: "Cisza, las i bieszczadzkie wschody słońca — idealna baza wypadowa po dniu pełnym wrażeń.",
+          body: "Ścieżki i szlaki spacerowe, bieszczadzkie wschody i zachody słońca nad jeziorem.",
         },
       ],
-      accommodationTitle: "Pokoje i apartament",
+      accommodationTitle: "Pokoje i apartamenty",
       accommodationSubtitle:
-        "Cztery przytulne pokoje z prywatnymi łazienkami oraz apartament rodzinny — wybierz to, co pasuje do Twoich wakacji.",
+        "Cztery przytulne pokoje z prywatnymi łazienkami oraz dwa apartamenty rodzinne — z dala od zgiełku.",
       galleryTitle: "Spójrz na nas",
-      gallerySubtitle: "Fragment naszej galerii — w środku zobaczysz znacznie więcej.",
-      attractionsTitle: "W okolicy do zrobienia",
+      gallerySubtitle:
+        "Fragment naszej galerii — w środku zobaczysz znacznie więcej.",
+      attractionsTitle: "Atrakcje w okolicy",
       attractionsSubtitle:
         "Bieszczady i Solina to nieskończona lista pomysłów na dzień. Pomożemy Ci ułożyć idealny plan.",
       reviewsTitle: "Goście o nas",
       ctaTitle: "Zapytaj o wolny termin",
       ctaSubtitle:
-        "Odpowiadamy w ciągu kilku godzin. Możesz też zadzwonić lub napisać na WhatsAppie — Jola lub Adam zawsze odbierze.",
+        "Odpowiadamy w ciągu kilku godzin. Możesz też zadzwonić lub napisać na WhatsAppie — zawsze odbieramy.",
     },
     accommodation: {
       title: "Noclegi",
-      lead: "Cztery pokoje 2–4-osobowe oraz apartament dla rodzin. Wszystkie z prywatnymi łazienkami, Wi-Fi, telewizorem i dostępem do wspólnego aneksu kuchennego.",
+      lead: "Cztery pokoje 2- i 3-osobowe oraz dwa apartamenty rodzinne. Wszystkie pokoje z prywatnymi łazienkami, Wi-Fi, telewizorem i dostępem do wspólnego aneksu kuchennego.",
       occupancyLabel: "Liczba gości",
       sizeLabel: "Powierzchnia",
       bedLabel: "Łóżka",
@@ -107,7 +109,6 @@ export const dictionaries = {
     pricing: {
       title: "Cennik",
       lead: "Przejrzyste ceny dla każdego rodzaju pobytu. Skontaktuj się z nami, aby otrzymać dokładną wycenę.",
-      seasonsTitle: "Sezony",
       perksTitle: "Co jest w cenie",
       perks: [
         "Pościel, ręczniki i kosmetyki powitalne",
@@ -144,7 +145,7 @@ export const dictionaries = {
       mapTitle: "Jak do nas trafić",
     },
     footer: {
-      tagline: "Rodzinne noclegi w Zawozie nad Jeziorem Solińskim.",
+      tagline: "Komfortowe noclegi w Zawozie nad Jeziorem Solińskim.",
       quickLinks: "Szybkie linki",
       contactTitle: "Kontakt",
       legal: "Wszystkie prawa zastrzeżone.",
@@ -165,7 +166,7 @@ export const dictionaries = {
       bookNow: "Book your stay",
       callUs: "Call for availability",
       from: "from",
-      perNight: "/ night",
+      perNight: "/ person / night",
       guests: "guests",
       sqm: "sqm",
       writeUs: "Write to us",
@@ -182,7 +183,9 @@ export const dictionaries = {
       bath: "Private bathroom",
       parking: "Parking",
       kitchen: "Shared kitchenette",
+      privateKitchen: "Kitchenette",
       heating: "Heating",
+      ac: "Air conditioning",
       balcony: "Balcony",
       garden: "Garden access",
       bbq: "BBQ area",
@@ -192,7 +195,7 @@ export const dictionaries = {
       heroEyebrow: "Zawóz · Bieszczady · Lake Solina",
       heroTitle: "Your place by Lake Solina",
       heroSubtitle:
-        "Family-run guesthouse by Jola and Adam Lorenc — 4 rooms and a spacious apartment in the heart of the Bieszczady mountains, 5 minutes from the lake.",
+        "Family-run guesthouse by Jola and Adam Lorenc — 4 rooms and two apartments in the heart of the Bieszczady mountains, 5 minutes from the lake.",
       whyTitle: "Why stay with us",
       whySubtitle:
         "Comfort trusted by hundreds of guests, hosts who know every forest path, and a place that simply makes you want to stay longer.",
@@ -214,9 +217,9 @@ export const dictionaries = {
           body: "Silence, forest and Bieszczady sunrises — the perfect base after a day of adventure.",
         },
       ],
-      accommodationTitle: "Rooms & apartment",
+      accommodationTitle: "Rooms & apartments",
       accommodationSubtitle:
-        "Four cosy rooms with private bathrooms and a family apartment — pick what fits your holiday.",
+        "Four cosy rooms with private bathrooms and two family apartments — pick what fits your holiday.",
       galleryTitle: "Take a look",
       gallerySubtitle: "A glimpse of our gallery — there is much more inside.",
       attractionsTitle: "Things to do nearby",
@@ -229,7 +232,7 @@ export const dictionaries = {
     },
     accommodation: {
       title: "Accommodation",
-      lead: "Four rooms for 2–4 guests and a family apartment. All with private bathrooms, Wi-Fi, TV and access to a shared kitchenette.",
+      lead: "Four rooms for 2 or 3 guests and two family apartments. All with private bathrooms, Wi-Fi, TV and access to a shared kitchenette.",
       occupancyLabel: "Guests",
       sizeLabel: "Size",
       bedLabel: "Beds",
@@ -256,7 +259,6 @@ export const dictionaries = {
     pricing: {
       title: "Pricing",
       lead: "Transparent pricing for every type of stay. Contact us for an exact quote.",
-      seasonsTitle: "Seasons",
       perksTitle: "Included in your stay",
       perks: [
         "Linen, towels and welcome amenities",
@@ -314,7 +316,7 @@ export const dictionaries = {
       bookNow: "Jetzt buchen",
       callUs: "Verfügbarkeit anrufen",
       from: "ab",
-      perNight: "/ Nacht",
+      perNight: "/ Person / Nacht",
       guests: "Gäste",
       sqm: "m²",
       writeUs: "Schreiben Sie uns",
@@ -331,7 +333,9 @@ export const dictionaries = {
       bath: "Eigenes Bad",
       parking: "Parkplatz",
       kitchen: "Gemeinschaftsküche",
+      privateKitchen: "Küchenzeile",
       heating: "Heizung",
+      ac: "Klimaanlage",
       balcony: "Balkon",
       garden: "Gartenzugang",
       bbq: "Grillplatz",
@@ -341,7 +345,7 @@ export const dictionaries = {
       heroEyebrow: "Zawóz · Bieszczady · Solina-See",
       heroTitle: "Ihr Platz am Solina-See",
       heroSubtitle:
-        "Familiengeführte Pension von Jola und Adam Lorenc — 4 Zimmer und ein geräumiges Apartment im Herzen der Bieszczady, 5 Minuten vom See entfernt.",
+        "Familiengeführte Pension von Jola und Adam Lorenc — 4 Zimmer und zwei Apartments im Herzen der Bieszczady, 5 Minuten vom See entfernt.",
       whyTitle: "Warum bei uns wohnen",
       whySubtitle:
         "Komfort, dem Hunderte Gäste vertrauen, Gastgeber, die jeden Waldweg kennen, und ein Ort, an dem man gern länger bleibt.",
@@ -363,11 +367,12 @@ export const dictionaries = {
           body: "Stille, Wald und Bieszczady-Sonnenaufgänge — die perfekte Basis nach einem ereignisreichen Tag.",
         },
       ],
-      accommodationTitle: "Zimmer & Apartment",
+      accommodationTitle: "Zimmer & Apartments",
       accommodationSubtitle:
-        "Vier gemütliche Zimmer mit eigenen Bädern und ein Familienapartment — wählen Sie, was zu Ihrem Urlaub passt.",
+        "Vier gemütliche Zimmer mit eigenen Bädern und zwei Familienapartments — wählen Sie, was zu Ihrem Urlaub passt.",
       galleryTitle: "Werfen Sie einen Blick",
-      gallerySubtitle: "Ein Ausschnitt unserer Galerie — drinnen sehen Sie noch viel mehr.",
+      gallerySubtitle:
+        "Ein Ausschnitt unserer Galerie — drinnen sehen Sie noch viel mehr.",
       attractionsTitle: "Aktivitäten in der Umgebung",
       attractionsSubtitle:
         "Bieszczady und Solina bieten unzählige Möglichkeiten. Wir helfen Ihnen, den perfekten Tag zu planen.",
@@ -378,7 +383,7 @@ export const dictionaries = {
     },
     accommodation: {
       title: "Unterkunft",
-      lead: "Vier Zimmer für 2–4 Personen und ein Familienapartment. Alle mit eigenem Bad, WLAN, TV und Zugang zur Gemeinschaftsküche.",
+      lead: "Vier Zimmer für 2 oder 3 Personen und zwei Familienapartments. Alle mit eigenem Bad, WLAN, TV und Zugang zur Gemeinschaftsküche.",
       occupancyLabel: "Gäste",
       sizeLabel: "Größe",
       bedLabel: "Betten",
@@ -405,7 +410,6 @@ export const dictionaries = {
     pricing: {
       title: "Preise",
       lead: "Transparente Preise für jeden Aufenthalt. Kontaktieren Sie uns für ein individuelles Angebot.",
-      seasonsTitle: "Saisons",
       perksTitle: "Im Preis enthalten",
       perks: [
         "Bettwäsche, Handtücher und Willkommensartikel",

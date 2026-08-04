@@ -21,11 +21,12 @@ export default function RoomDetail({
   const dict = getDictionary(locale);
   return (
     <motion.section
+      id={room.slug}
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-80px" }}
       transition={{ duration: 0.7 }}
-      className="grid gap-10 lg:grid-cols-2 lg:gap-16 items-center"
+      className="grid gap-10 lg:grid-cols-2 lg:gap-16 items-center scroll-mt-32"
     >
       <div className={`grid grid-cols-2 gap-3 ${reverse ? "lg:order-2" : ""}`}>
         <div className="relative col-span-2 aspect-[16/10] overflow-hidden rounded-3xl">
@@ -37,20 +38,22 @@ export default function RoomDetail({
             className="object-cover"
           />
         </div>
-        {room.gallery.slice(1, 3).map((src, i) => (
-          <div
-            key={src}
-            className="relative aspect-[4/3] overflow-hidden rounded-2xl"
-          >
-            <Image
-              src={src}
-              alt={`${room.name[locale]} ${i + 2}`}
-              fill
-              sizes="(min-width: 1024px) 25vw, 50vw"
-              className="object-cover"
-            />
-          </div>
-        ))}
+        {room.gallery
+          .slice(1, room.type === "apartment" ? 5 : 3)
+          .map((src, i) => (
+            <div
+              key={src}
+              className="relative aspect-[4/3] overflow-hidden rounded-2xl"
+            >
+              <Image
+                src={src}
+                alt={`${room.name[locale]} ${i + 2}`}
+                fill
+                sizes="(min-width: 1024px) 25vw, 50vw"
+                className="object-cover"
+              />
+            </div>
+          ))}
       </div>
 
       <div className={reverse ? "lg:order-1" : ""}>

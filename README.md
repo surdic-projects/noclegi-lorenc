@@ -93,34 +93,25 @@ The form (`components/BookingForm.tsx`) currently opens the user's mail client w
 
 ## Deployment
 
-The project is packaged as a self-contained Docker image using Next.js's `output: "standalone"` bundle.
+The site is exported as fully static HTML (`output: "export"` in `next.config.ts`) and deployed to **GitHub Pages** by [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml) on every push to `main`.
 
-### Build
+### One-time setup
+
+1. In the repo: **Settings → Pages → Source: GitHub Actions**.
+2. Push to `main`. The workflow builds the site and publishes it to `https://<user>.github.io/<repo>/`.
+
+### Custom domain / user pages
+
+By default the workflow serves the app under `/noclegi-lorenc` (matches the repo name for project-page URLs). If you attach a custom domain or move to a user/org page, add a repo variable `GH_PAGES_BASE_PATH` set to an empty string.
+
+### Local static build
 
 ```bash
-docker build -t noclegi-lorenc .
+GH_PAGES_BASE_PATH="" npm run build
+npx serve out
 ```
 
-### Run locally
-
-```bash
-docker run --rm -p 3000:3000 noclegi-lorenc
-```
-
-Then open http://localhost:3000.
-
-### Files that drive the deployment
-
-- `Dockerfile` — three-stage build (`deps` → `builder` → `runner`). The runner stage runs as non-root `nextjs:1001` and copies only the standalone server, static assets, and `public/`. No `node_modules` are shipped.
-- `deployment.json` — deployment manifest (name, port, env, resources) consumed by our deploy pipeline.
-- `.dockerignore` — excludes `node_modules`, `.next`, `.git`, the raw `zdjecia/` photo source folder, and other authoring artefacts.
-- `next.config.ts` sets `output: "standalone"` — required by the Dockerfile's COPY steps.
-
-### Runtime
-
-- Serves on port `3000`, binds to `0.0.0.0`
-- Reads no env vars at runtime beyond `NODE_ENV=production` (already set by the runner stage)
-- Static pages (all 21 routes) are prerendered at build time; no external database or API is required to serve the site
+The build writes 21 prerendered routes plus `sitemap.xml` and `robots.txt` into `out/`. No server, database, or env vars are needed at runtime.
 
 ## Tech notes
 

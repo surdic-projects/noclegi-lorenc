@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Mail, Phone, MapPin, Facebook, Instagram } from "lucide-react";
+import { Mail, Phone, MapPin } from "lucide-react";
 import { site, type Locale } from "@/lib/site";
 import { getDictionary, localePath } from "@/lib/i18n";
 
@@ -25,27 +25,11 @@ export default function Footer({ locale }: Props) {
               className="font-display text-[1.75rem] font-medium text-white leading-tight"
               style={{ letterSpacing: "-0.02em" }}
             >
-              Noclegi Jola i Adam Lorenc
+              Noclegi Jolanta i Adam Lorenc
             </h3>
             <p className="mt-3 max-w-md text-[14.5px] text-forest-100/80 leading-[1.65]">
               {dict.footer.tagline}
             </p>
-            <div className="mt-6 flex gap-3">
-              <a
-                href={site.social.facebook}
-                aria-label="Facebook"
-                className="rounded-full bg-white/10 p-2.5 transition-colors hover:bg-white/20"
-              >
-                <Facebook size={18} />
-              </a>
-              <a
-                href={site.social.instagram}
-                aria-label="Instagram"
-                className="rounded-full bg-white/10 p-2.5 transition-colors hover:bg-white/20"
-              >
-                <Instagram size={18} />
-              </a>
-            </div>
           </div>
 
           <div>

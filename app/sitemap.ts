@@ -3,6 +3,8 @@ import { site } from "@/lib/site";
 
 const routes = ["", "accommodation", "gallery", "attractions", "pricing", "contact"];
 
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
   return site.locales.flatMap((locale) =>

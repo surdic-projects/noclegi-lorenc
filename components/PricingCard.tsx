@@ -7,6 +7,12 @@ import type { Tier } from "@/lib/data";
 import type { Locale } from "@/lib/site";
 import { getDictionary, localePath } from "@/lib/i18n";
 
+const tierAnchors: Record<string, string> = {
+  room: "pokoj-1",
+  "apartment-small": "apartament-1",
+  "apartment-large": "apartament-2",
+};
+
 export default function PricingCard({
   tier,
   locale,
@@ -17,18 +23,26 @@ export default function PricingCard({
   index?: number;
 }) {
   const dict = getDictionary(locale);
+  const anchor = tierAnchors[tier.id];
+  const detailHref =
+    localePath(locale, "accommodation") + (anchor ? `#${anchor}` : "");
   return (
     <motion.div
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
       transition={{ duration: 0.55, delay: index * 0.08 }}
-      className={`relative flex flex-col rounded-3xl p-8 shadow-soft transition-all ${
+      className={`group relative flex flex-col rounded-3xl p-8 shadow-soft transition-all hover:-translate-y-1 hover:shadow-card ${
         tier.highlight
           ? "bg-forest-900 text-white ring-2 ring-sand-400"
           : "bg-white text-charcoal-900"
       }`}
     >
+      <Link
+        href={detailHref}
+        aria-label={tier.name[locale]}
+        className="absolute inset-0 z-10 rounded-3xl"
+      />
       {tier.highlight && (
         <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-sand-500 px-4 py-1 text-xs font-semibold uppercase tracking-wider text-white shadow-soft">
           Bestseller
@@ -95,7 +109,7 @@ export default function PricingCard({
 
       <Link
         href={localePath(locale, "contact")}
-        className={`mt-8 inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition-all ${
+        className={`relative z-20 mt-8 inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition-all ${
           tier.highlight
             ? "bg-sand-500 text-white hover:bg-sand-600"
             : "bg-forest-700 text-white hover:bg-forest-800"

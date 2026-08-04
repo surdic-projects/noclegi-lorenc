@@ -8,7 +8,9 @@ export type Amenity =
   | "bath"
   | "parking"
   | "kitchen"
+  | "privateKitchen"
   | "heating"
+  | "ac"
   | "balcony"
   | "garden"
   | "bbq"
@@ -30,7 +32,8 @@ export type Room = {
 
 // Prefix helpers keep the data below readable.
 const r = (n: 1 | 2 | 3 | 4, file: string) => `/photos/rooms/room-${n}/${file}`;
-const a = (n: 1 | 2, file: string) => `/photos/apartments/apartment-${n}/${file}`;
+const a = (n: 1 | 2, file: string) =>
+  `/photos/apartments/apartment-${n}/${file}`;
 const k = (file: string) => `/photos/kitchenette/${file}`;
 const h = (file: string) => `/photos/house/${file}`;
 
@@ -39,17 +42,17 @@ export const rooms: Room[] = [
     slug: "pokoj-1",
     type: "room",
     name: { pl: "Pokój nr 1", en: "Room 1", de: "Zimmer 1" },
-    occupancy: 2,
-    size: 18,
+    occupancy: 3,
+    size: 15,
     bedConfig: {
-      pl: "Łóżko małżeńskie 160 × 200 cm",
-      en: "Double bed 160 × 200 cm",
-      de: "Doppelbett 160 × 200 cm",
+      pl: "Łóżko małżeńskie + łóżko pojedyncze",
+      en: "Double bed + single bed",
+      de: "Doppelbett + Einzelbett",
     },
     description: {
-      pl: "Przytulny dwuosobowy pokój z prywatną łazienką i widokiem na okolicę. Idealny dla par szukających spokoju po dniu pełnym wrażeń w Bieszczadach.",
-      en: "A cosy double room with a private bathroom and a view over the surroundings — perfect for couples looking to wind down after a day of Bieszczady adventures.",
-      de: "Ein gemütliches Doppelzimmer mit eigenem Bad und Blick auf die Umgebung — ideal für Paare, die nach einem erlebnisreichen Tag in den Bieszczady zur Ruhe kommen möchten.",
+      pl: "Przytulny trzyosobowy pokój z prywatną łazienką, idealny dla par szukających spokoju po dniu pełnym wrażeń.",
+      en: "A cosy triple room with a private bathroom — perfect for couples looking to wind down after a full day of adventures.",
+      de: "Gemütliches Dreibettzimmer mit eigenem Bad — ideal für Paare, die nach einem ereignisreichen Tag zur Ruhe kommen möchten.",
     },
     amenities: ["bath", "wifi", "tv", "heating", "parking", "garden"],
     image: r(1, "DSC_9001.jpg"),
@@ -59,25 +62,25 @@ export const rooms: Room[] = [
       r(1, "DSC_9006.jpg"),
       r(1, "DSC_9009.jpg"),
     ],
-    priceFrom: 220,
+    priceFrom: 80,
   },
   {
     slug: "pokoj-2",
     type: "room",
     name: { pl: "Pokój nr 2", en: "Room 2", de: "Zimmer 2" },
-    occupancy: 2,
-    size: 20,
+    occupancy: 3,
+    size: 15,
     bedConfig: {
-      pl: "Łóżko małżeńskie lub dwa łóżka pojedyncze",
-      en: "Double bed or two single beds",
-      de: "Doppelbett oder zwei Einzelbetten",
+      pl: "Łóżko małżeńskie + łóżko pojedyncze",
+      en: "Double bed + single bed",
+      de: "Doppelbett + Einzelbett",
     },
     description: {
-      pl: "Jasny pokój z prywatną łazienką i dużą przestrzenią do wypoczynku. Świetna baza wypadowa nad Jezioro Solińskie i w bieszczadzkie góry.",
-      en: "A bright room with a private bathroom and plenty of space to relax — a great base for exploring Lake Solina and the Bieszczady mountains.",
-      de: "Ein helles Zimmer mit eigenem Bad und viel Platz zum Entspannen — perfekter Ausgangspunkt für den Solina-See und die Bieszczady-Berge.",
+      pl: "Pokój trzyosobowy z balkonem i prywatną łazienką.",
+      en: "A triple room with a balcony and a private bathroom.",
+      de: "Dreibettzimmer mit Balkon und eigenem Bad.",
     },
-    amenities: ["bath", "wifi", "tv", "heating", "parking", "kitchen"],
+    amenities: ["bath", "wifi", "tv", "heating", "parking", "balcony"],
     image: r(2, "DSC_8987.jpg"),
     gallery: [
       r(2, "DSC_8987.jpg"),
@@ -85,25 +88,33 @@ export const rooms: Room[] = [
       r(2, "DSC_8993.jpg"),
       r(2, "DSC_8998.jpg"),
     ],
-    priceFrom: 240,
+    priceFrom: 80,
   },
   {
     slug: "pokoj-3",
     type: "room",
     name: { pl: "Pokój nr 3", en: "Room 3", de: "Zimmer 3" },
-    occupancy: 3,
-    size: 22,
+    occupancy: 2,
+    size: 18,
     bedConfig: {
-      pl: "Łóżko małżeńskie + łóżko pojedyncze",
-      en: "Double bed + single bed",
-      de: "Doppelbett + Einzelbett",
+      pl: "Łóżko małżeńskie + mała rozkładana sofa",
+      en: "Double bed + small sofa bed",
+      de: "Doppelbett + kleines Schlafsofa",
     },
     description: {
-      pl: "Stylowy pokój dla trzech osób z prywatną łazienką. Poranna kawa smakuje tu wyjątkowo, a wieczorem cisza Bieszczadów kołysze do snu.",
-      en: "A stylish triple room with a private bathroom. Morning coffee tastes better here, and evenings are lulled by the Bieszczady silence.",
-      de: "Stilvolles Dreibettzimmer mit eigenem Bad. Der Morgenkaffee schmeckt hier besser, und abends wiegt die Stille der Bieszczady in den Schlaf.",
+      pl: "Komfortowy pokój z balkonem i prywatną łazienką. Idealny dla pary z dzieckiem.",
+      en: "A comfortable room with a balcony and a private bathroom — ideal for a couple with a child.",
+      de: "Komfortables Zimmer mit Balkon und eigenem Bad — ideal für ein Paar mit Kind.",
     },
-    amenities: ["bath", "wifi", "tv", "heating", "parking", "garden"],
+    amenities: [
+      "bath",
+      "wifi",
+      "tv",
+      "heating",
+      "parking",
+      "balcony",
+      "family",
+    ],
     image: r(3, "DSC_8951.jpg"),
     gallery: [
       r(3, "DSC_8951.jpg"),
@@ -111,23 +122,23 @@ export const rooms: Room[] = [
       r(3, "DSC_8957.jpg"),
       r(3, "DSC_8961.jpg"),
     ],
-    priceFrom: 260,
+    priceFrom: 80,
   },
   {
     slug: "pokoj-4",
     type: "room",
     name: { pl: "Pokój nr 4", en: "Room 4", de: "Zimmer 4" },
-    occupancy: 4,
-    size: 26,
+    occupancy: 2,
+    size: 15,
     bedConfig: {
-      pl: "Łóżko małżeńskie + dwa pojedyncze",
-      en: "Double bed + two single beds",
-      de: "Doppelbett + zwei Einzelbetten",
+      pl: "Łóżko małżeńskie + mała rozkładana sofa",
+      en: "Double bed + small sofa bed",
+      de: "Doppelbett + kleines Schlafsofa",
     },
     description: {
-      pl: "Przestronny pokój rodzinny z prywatną łazienką. Wygodny dla rodziców z dziećmi lub czworga przyjaciół podróżujących razem.",
-      en: "A spacious family room with a private bathroom — comfortable for parents with kids or four friends travelling together.",
-      de: "Geräumiges Familienzimmer mit eigenem Bad — bequem für Familien oder vier Freunde auf gemeinsamer Reise.",
+      pl: "Wygodny pokój dla pary z prywatną łazienką, lub dla małżeństwa z dzieckiem.",
+      en: "A comfortable double room with a private bathroom — also suitable for a couple travelling with a small child.",
+      de: "Gemütliches Doppelzimmer mit eigenem Bad — auch für ein Paar mit Kleinkind geeignet.",
     },
     amenities: ["bath", "wifi", "tv", "heating", "parking", "family", "garden"],
     image: r(4, "DSC_8940.jpg"),
@@ -137,34 +148,38 @@ export const rooms: Room[] = [
       r(4, "DSC_8943.jpg"),
       r(4, "DSC_8948.jpg"),
     ],
-    priceFrom: 320,
+    priceFrom: 80,
   },
   {
     slug: "apartament-1",
     type: "apartment",
-    name: { pl: "Apartament nr 1", en: "Apartment 1", de: "Apartment 1" },
+    name: {
+      pl: "Apartament mniejszy",
+      en: "Smaller Apartment",
+      de: "Kleineres Apartment",
+    },
     occupancy: 4,
-    size: 45,
+    size: 30,
     bedConfig: {
-      pl: "Sypialnia + salon z aneksem kuchennym · rozkładana sofa",
-      en: "Bedroom + living room with kitchenette · sofa bed",
-      de: "Schlafzimmer + Wohnzimmer mit Küchenzeile · Schlafsofa",
+      pl: "Łóżko małżeńskie + rozkładany narożnik",
+      en: "Double bed + corner sofa bed",
+      de: "Doppelbett + Eck-Schlafsofa",
     },
     description: {
-      pl: "Komfortowy apartament z pełnym aneksem kuchennym, przestronnym salonem i osobną sypialnią. Idealny dla par i małych rodzin szukających własnej przestrzeni w sercu Bieszczadów.",
-      en: "A comfortable apartment with a fully equipped kitchenette, a spacious living area and a separate bedroom — ideal for couples and small families looking for their own space in the heart of the Bieszczady mountains.",
-      de: "Komfortables Apartment mit voll ausgestatteter Küchenzeile, geräumigem Wohnbereich und separatem Schlafzimmer — ideal für Paare und kleine Familien, die im Herzen der Bieszczady ihren eigenen Raum suchen.",
+      pl: "Komfortowy apartament z osobną sypialnią z łazienką, salonem oraz w pełni wyposażonym aneksem kuchennym.",
+      en: "A comfortable apartment with a separate bedroom with its own bathroom, a living room and a fully equipped kitchenette.",
+      de: "Komfortables Apartment mit separatem Schlafzimmer mit eigenem Bad, Wohnzimmer und voll ausgestatteter Küchenzeile.",
     },
     amenities: [
       "bath",
       "wifi",
       "tv",
-      "kitchen",
+      "privateKitchen",
       "heating",
+      "ac",
       "parking",
       "garden",
       "bbq",
-      "family",
     ],
     image: a(1, "DSC_8913.jpg"),
     gallery: [
@@ -176,48 +191,52 @@ export const rooms: Room[] = [
       a(1, "DSC_8932.jpg"),
       a(1, "DSC_8933.jpg"),
     ],
-    priceFrom: 420,
+    priceFrom: 125,
   },
   {
     slug: "apartament-2",
     type: "apartment",
-    name: { pl: "Apartament nr 2", en: "Apartment 2", de: "Apartment 2" },
+    name: {
+      pl: "Apartament większy",
+      en: "Larger Apartment",
+      de: "Größeres Apartment",
+    },
     occupancy: 6,
     size: 55,
     bedConfig: {
-      pl: "2 sypialnie · salon z aneksem kuchennym · rozkładana sofa",
-      en: "2 bedrooms · living room with kitchenette · sofa bed",
-      de: "2 Schlafzimmer · Wohnzimmer mit Küchenzeile · Schlafsofa",
+      pl: "Sypialnia 1: łóżko małżeńskie · Sypialnia 2: 2 łóżka pojedyncze · Salon: rozkładany narożnik",
+      en: "Bedroom 1: double bed · Bedroom 2: 2 single beds · Living room: corner sofa bed",
+      de: "Schlafzimmer 1: Doppelbett · Schlafzimmer 2: 2 Einzelbetten · Wohnzimmer: Eck-Schlafsofa",
     },
     description: {
-      pl: "Nasz największy apartament dla rodzin i dłuższych pobytów. Dwie sypialnie, przestronny salon z aneksem i prywatna łazienka dają poczucie własnego domu w bieszczadzkiej ciszy.",
-      en: "Our largest apartment for families and longer stays. Two bedrooms, a spacious living area with a kitchenette and a private bathroom give you a home-away-from-home in the quiet of the Bieszczady.",
-      de: "Unser größtes Apartment für Familien und längere Aufenthalte. Zwei Schlafzimmer, ein großzügiger Wohnbereich mit Küchenzeile und ein eigenes Bad — ein Zuhause auf Zeit in der Stille der Bieszczady.",
+      pl: "Apartament z dwiema osobnymi sypialniami, salonem z kuchnią oraz łazienką — idealny dla grupy przyjaciół i rodzin.",
+      en: "An apartment with two separate bedrooms, a living room with kitchen and a bathroom — ideal for groups of friends and families.",
+      de: "Apartment mit zwei separaten Schlafzimmern, Wohnzimmer mit Küche und Bad — ideal für Freundesgruppen und Familien.",
     },
     amenities: [
       "bath",
       "wifi",
       "tv",
-      "kitchen",
+      "privateKitchen",
       "heating",
+      "ac",
       "parking",
       "balcony",
       "garden",
       "bbq",
-      "family",
     ],
     image: a(2, "DSC_9040.jpg"),
     gallery: [
       a(2, "DSC_9040.jpg"),
       a(2, "DSC_9042.jpg"),
       a(2, "DSC_9045.jpg"),
-      a(2, "DSC_9048.jpg"),
-      a(2, "DSC_9050.jpg"),
+      a(2, "DSC_9029.jpg"),
+      a(2, "DSC_9035.jpg"),
       a(2, "DSC_9056.jpg"),
       a(2, "DSC_9067.jpg"),
       a(2, "DSC_9070.jpg"),
     ],
-    priceFrom: 520,
+    priceFrom: 125,
   },
 ];
 
@@ -242,12 +261,12 @@ export const attractions: Attraction[] = [
       de: "Solina-See",
     },
     summary: {
-      pl: "Największy zbiornik wodny w Polsce. Plażowanie, rejsy statkiem, kajaki, żaglówki i romantyczne zachody słońca nad wodą.",
+      pl: "Największy sztuczny zbiornik wodny w Polsce. Plażowanie, rejsy statkiem, kajaki, żaglówki i romantyczne zachody słońca nad wodą.",
       en: "Poland's largest reservoir. Beaches, boat cruises, kayaking, sailing and unforgettable sunsets over the water.",
       de: "Polens größtes Stausee. Strände, Schiffsfahrten, Kajak, Segeln und traumhafte Sonnenuntergänge.",
     },
     distance: { pl: "5 min spacerem", en: "5 min walk", de: "5 Min. zu Fuß" },
-    image: unsplash("photo-1500530855697-b586d89ba3ee"),
+    image: h("DJI_0357.JPG"),
     tag: { pl: "Woda", en: "Water", de: "Wasser" },
   },
   {
@@ -258,11 +277,15 @@ export const attractions: Attraction[] = [
       de: "Solina-Staudamm",
     },
     summary: {
-      pl: "Najwyższa zapora wodna w Polsce — 82 metry imponującej inżynierii i punkt widokowy na całe jezioro.",
-      en: "Poland's tallest dam — 82 metres of impressive engineering and a viewpoint over the entire lake.",
-      de: "Polens höchster Staudamm — 82 Meter beeindruckende Ingenieurskunst und Aussichtspunkt über den See.",
+      pl: "Największa zapora w Polsce wraz z koleją gondolową, z której rozciąga się piękny widok na Jezioro Solińskie.",
+      en: "Poland's largest dam with a gondola lift offering a stunning view over Lake Solina.",
+      de: "Polens größter Staudamm mit einer Gondelbahn, die einen atemberaubenden Blick auf den Solina-See bietet.",
     },
-    distance: { pl: "15 min autem", en: "15 min by car", de: "15 Min. mit dem Auto" },
+    distance: {
+      pl: "15 min autem",
+      en: "15 min by car",
+      de: "15 Min. mit dem Auto",
+    },
     image: unsplash("photo-1518609878373-06d740f60d8b"),
     tag: { pl: "Atrakcja", en: "Sightseeing", de: "Sehenswert" },
   },
@@ -278,41 +301,13 @@ export const attractions: Attraction[] = [
       en: "Połonina Wetlińska, Caryńska, Tarnica — the most iconic Bieszczady peaks within a day-trip's reach.",
       de: "Połonina Wetlińska, Caryńska, Tarnica — die berühmtesten Gipfel der Bieszczady als Tagesausflug.",
     },
-    distance: { pl: "30–60 min autem", en: "30–60 min by car", de: "30–60 Min. mit dem Auto" },
+    distance: {
+      pl: "30–60 min autem",
+      en: "30–60 min by car",
+      de: "30–60 Min. mit dem Auto",
+    },
     image: unsplash("photo-1464822759023-fed622ff2c3b"),
     tag: { pl: "Góry", en: "Mountains", de: "Berge" },
-  },
-  {
-    slug: "rowery",
-    title: {
-      pl: "Trasy rowerowe",
-      en: "Cycling Routes",
-      de: "Radwege",
-    },
-    summary: {
-      pl: "Pętla wokół jeziora, leśne single tracki i widokowe podjazdy dla każdego poziomu zaawansowania.",
-      en: "A loop around the lake, forest singletracks and scenic climbs for every level of rider.",
-      de: "Rundweg um den See, Waldsingletracks und Aussichtsanstiege für jedes Niveau.",
-    },
-    distance: { pl: "Start z parkingu", en: "Starts at our parking", de: "Start am Parkplatz" },
-    image: unsplash("photo-1518131672697-613becd4fab5"),
-    tag: { pl: "Aktywnie", en: "Active", de: "Aktiv" },
-  },
-  {
-    slug: "kajaki",
-    title: {
-      pl: "Kajaki i SUP",
-      en: "Kayaks & SUP",
-      de: "Kajak & SUP",
-    },
-    summary: {
-      pl: "Wypożyczalnie w Zawozie — wypłyń o świcie na zatoki, w których słychać tylko śpiew ptaków.",
-      en: "Rentals in Zawóz — paddle out at dawn into quiet coves where only birdsong breaks the silence.",
-      de: "Verleih in Zawóz — paddle bei Sonnenaufgang in stille Buchten, in denen nur Vogelstimmen zu hören sind.",
-    },
-    distance: { pl: "5 min spacerem", en: "5 min walk", de: "5 Min. zu Fuß" },
-    image: unsplash("photo-1531722569936-825d3dd91b15"),
-    tag: { pl: "Woda", en: "Water", de: "Wasser" },
   },
   {
     slug: "wedkarstwo",
@@ -342,7 +337,11 @@ export const attractions: Attraction[] = [
       en: "Local Hutsul stud farms offer rides for beginners and longer mountain expeditions.",
       de: "Huzulen-Gestüte in der Umgebung bieten Ausritte für Anfänger und längere Touren in die Berge.",
     },
-    distance: { pl: "10–20 min autem", en: "10–20 min by car", de: "10–20 Min. mit dem Auto" },
+    distance: {
+      pl: "10–20 min autem",
+      en: "10–20 min by car",
+      de: "10–20 Min. mit dem Auto",
+    },
     image: unsplash("photo-1553284965-83fd3e82fa5a"),
     tag: { pl: "Natura", en: "Nature", de: "Natur" },
   },
@@ -358,7 +357,11 @@ export const attractions: Attraction[] = [
       en: "Korona Solińska, Jawor, Markowska — spots that deliver your best holiday photos.",
       de: "Korona Solińska, Jawor, Markowska — Plätze für die schönsten Urlaubsfotos.",
     },
-    distance: { pl: "10–40 min autem", en: "10–40 min by car", de: "10–40 Min. mit dem Auto" },
+    distance: {
+      pl: "10–40 min autem",
+      en: "10–40 min by car",
+      de: "10–40 Min. mit dem Auto",
+    },
     image: unsplash("photo-1483728642387-6c3bdd6c93e5"),
     tag: { pl: "Widoki", en: "Views", de: "Aussicht" },
   },
@@ -395,16 +398,24 @@ export const pricingTiers: Tier[] = [
     id: "room",
     name: { pl: "Pokój gościnny", en: "Guest Room", de: "Gästezimmer" },
     description: {
-      pl: "Od 220 PLN / noc — cztery pokoje 2-, 3- i 4-osobowe. Cena zależy od pokoju, sezonu i liczby gości.",
-      en: "From 220 PLN / night — four rooms for 2, 3 or 4 guests. Final price depends on the room, season and number of guests.",
-      de: "Ab 220 PLN / Nacht — vier Zimmer für 2, 3 oder 4 Gäste. Endpreis abhängig von Zimmer, Saison und Gästezahl.",
+      pl: "Cztery pokoje 2- i 3-osobowe z prywatną łazienką.",
+      en: "Four rooms for 2 or 3 guests, each with a private bathroom.",
+      de: "Vier Zimmer für 2 oder 3 Gäste, jeweils mit eigenem Bad.",
     },
-    priceFrom: 220,
-    unit: { pl: "PLN / noc", en: "PLN / night", de: "PLN / Nacht" },
+    priceFrom: 80,
+    unit: {
+      pl: "PLN / osoba / noc",
+      en: "PLN / person / night",
+      de: "PLN / Person / Nacht",
+    },
     features: [
       { pl: "Prywatna łazienka", en: "Private bathroom", de: "Eigenes Bad" },
       { pl: "Wi-Fi i TV", en: "Wi-Fi & TV", de: "WLAN & TV" },
-      { pl: "Bezpłatny parking", en: "Free parking", de: "Kostenloser Parkplatz" },
+      {
+        pl: "Bezpłatny parking",
+        en: "Free parking",
+        de: "Kostenloser Parkplatz",
+      },
       {
         pl: "Wspólny aneks kuchenny",
         en: "Shared kitchenette",
@@ -413,101 +424,83 @@ export const pricingTiers: Tier[] = [
     ],
   },
   {
-    id: "apartment",
-    name: { pl: "Apartamenty", en: "Apartments", de: "Apartments" },
-    highlight: true,
-    description: {
-      pl: "Od 420 PLN / noc — dwa apartamenty z własną kuchnią. Idealne dla rodzin i grup do 6 osób. Minimalny pobyt w sezonie: 3 noce.",
-      en: "From 420 PLN / night — two apartments with their own kitchen. Perfect for families and groups of up to 6. Minimum stay in season: 3 nights.",
-      de: "Ab 420 PLN / Nacht — zwei Apartments mit eigener Küche. Ideal für Familien und Gruppen bis 6 Personen. Mindestaufenthalt in der Saison: 3 Nächte.",
+    id: "apartment-small",
+    name: {
+      pl: "Apartament mniejszy",
+      en: "Smaller Apartment",
+      de: "Kleineres Apartment",
     },
-    priceFrom: 420,
-    unit: { pl: "PLN / noc", en: "PLN / night", de: "PLN / Nacht" },
+    description: {
+      pl: "Dla 2–4 osób. Osobna sypialnia z łazienką, salon z rozkładaną sofą i w pełni wyposażony aneks kuchenny.",
+      en: "For 2–4 guests. Separate bedroom with a bathroom, living room with a sofa bed and a fully equipped kitchenette.",
+      de: "Für 2–4 Gäste. Separates Schlafzimmer mit Bad, Wohnzimmer mit Schlafsofa und voll ausgestattete Küchenzeile.",
+    },
+    priceFrom: 125,
+    unit: {
+      pl: "PLN / osoba / noc",
+      en: "PLN / person / night",
+      de: "PLN / Person / Nacht",
+    },
     features: [
       {
-        pl: "Sypialnia lub dwie + salon",
-        en: "One or two bedrooms + living room",
-        de: "Ein oder zwei Schlafzimmer + Wohnzimmer",
+        pl: "Sypialnia z łazienką + salon",
+        en: "Bedroom with bathroom + living room",
+        de: "Schlafzimmer mit Bad + Wohnzimmer",
       },
       {
         pl: "Pełny aneks kuchenny",
         en: "Full kitchenette",
         de: "Voll ausgestattete Küchenzeile",
       },
-      { pl: "Ogród i miejsce grillowe", en: "Garden & BBQ", de: "Garten & Grill" },
-      { pl: "Idealny dla rodzin", en: "Family friendly", de: "Familienfreundlich" },
+      {
+        pl: "Ogród i miejsce grillowe",
+        en: "Garden & BBQ",
+        de: "Garten & Grill",
+      },
+      {
+        pl: "Idealny dla rodzin",
+        en: "Family friendly",
+        de: "Familienfreundlich",
+      },
     ],
   },
   {
-    id: "longstay",
-    name: { pl: "Pobyt długoterminowy", en: "Long stay", de: "Langzeitaufenthalt" },
-    description: {
-      pl: "Indywidualna wycena dla pobytów powyżej 7 nocy oraz w sezonie poza wakacjami.",
-      en: "Custom quotation for stays longer than 7 nights or outside the high season.",
-      de: "Individuelle Preise für Aufenthalte über 7 Nächte oder außerhalb der Hauptsaison.",
+    id: "apartment-large",
+    name: {
+      pl: "Apartament większy",
+      en: "Larger Apartment",
+      de: "Größeres Apartment",
     },
-    priceFrom: 0,
-    unit: { pl: "indywidualnie", en: "on request", de: "auf Anfrage" },
+    highlight: true,
+    description: {
+      pl: "Dla 4–6 osób. Dwie sypialnie, przestronny salon z aneksem kuchennym i prywatna łazienka.",
+      en: "For 4–6 guests. Two bedrooms, a spacious living room with kitchenette and a private bathroom.",
+      de: "Für 4–6 Gäste. Zwei Schlafzimmer, geräumiges Wohnzimmer mit Küchenzeile und eigenes Bad.",
+    },
+    priceFrom: 125,
+    unit: {
+      pl: "PLN / osoba / noc",
+      en: "PLN / person / night",
+      de: "PLN / Person / Nacht",
+    },
     features: [
       {
-        pl: "Rabat od 7. nocy",
-        en: "Discount from the 7th night",
-        de: "Rabatt ab der 7. Nacht",
-      },
-      { pl: "Pakiety rodzinne", en: "Family packages", de: "Familienpakete" },
-      {
-        pl: "Możliwość rezerwacji całego obiektu",
-        en: "Whole property bookings",
-        de: "Buchung des gesamten Hauses möglich",
+        pl: "Dwie sypialnie + salon",
+        en: "Two bedrooms + living room",
+        de: "Zwei Schlafzimmer + Wohnzimmer",
       },
       {
-        pl: "Faktura na firmę",
-        en: "Business invoice on request",
-        de: "Geschäftsrechnung auf Wunsch",
+        pl: "Pełny aneks kuchenny",
+        en: "Full kitchenette",
+        de: "Voll ausgestattete Küchenzeile",
+      },
+      { pl: "Balkon i ogród", en: "Balcony & garden", de: "Balkon & Garten" },
+      {
+        pl: "Idealny dla większych rodzin",
+        en: "Great for larger families",
+        de: "Ideal für größere Familien",
       },
     ],
-  },
-];
-
-export const seasonalPricing: { label: Translated; range: Translated; note: Translated }[] = [
-  {
-    label: { pl: "Sezon wysoki", en: "High season", de: "Hauptsaison" },
-    range: {
-      pl: "29.06 – 31.08 oraz święta",
-      en: "29 Jun – 31 Aug, plus public holidays",
-      de: "29.06 – 31.08, plus Feiertage",
-    },
-    note: {
-      pl: "Minimalny pobyt: 3 noce.",
-      en: "Minimum stay: 3 nights.",
-      de: "Mindestaufenthalt: 3 Nächte.",
-    },
-  },
-  {
-    label: { pl: "Sezon średni", en: "Mid season", de: "Zwischensaison" },
-    range: {
-      pl: "01.05 – 28.06 i 01.09 – 31.10",
-      en: "1 May – 28 Jun and 1 Sep – 31 Oct",
-      de: "01.05 – 28.06 und 01.09 – 31.10",
-    },
-    note: {
-      pl: "Rabat 10 % od 5. nocy.",
-      en: "10 % discount from the 5th night.",
-      de: "10 % Rabatt ab der 5. Nacht.",
-    },
-  },
-  {
-    label: { pl: "Sezon niski", en: "Low season", de: "Nebensaison" },
-    range: {
-      pl: "Listopad – kwiecień (poza świętami)",
-      en: "November – April (excluding holidays)",
-      de: "November – April (außer Feiertagen)",
-    },
-    note: {
-      pl: "Najlepsze ceny i cisza zimowych Bieszczadów.",
-      en: "Best rates and the quiet of winter Bieszczady.",
-      de: "Beste Preise und die Stille der winterlichen Bieszczady.",
-    },
   },
 ];
 
@@ -523,13 +516,21 @@ export type GalleryItem = {
 export const galleryItems: GalleryItem[] = [
   {
     src: h("DJI_0357.JPG"),
-    alt: { pl: "Widok z lotu ptaka na dom", en: "Aerial view of the house", de: "Luftaufnahme des Hauses" },
+    alt: {
+      pl: "Widok z lotu ptaka na dom",
+      en: "Aerial view of the house",
+      de: "Luftaufnahme des Hauses",
+    },
     span: "wide",
     category: "aerial",
   },
   {
     src: a(1, "DSC_8913.jpg"),
-    alt: { pl: "Salon apartamentu nr 1", en: "Apartment 1 · living room", de: "Apartment 1 · Wohnzimmer" },
+    alt: {
+      pl: "Salon apartamentu nr 1",
+      en: "Apartment 1 · living room",
+      de: "Apartment 1 · Wohnzimmer",
+    },
     span: "tall",
     category: "apartment",
   },
@@ -540,7 +541,11 @@ export const galleryItems: GalleryItem[] = [
   },
   {
     src: k("DSC_9020.jpg"),
-    alt: { pl: "Wspólny aneks kuchenny", en: "Shared kitchenette", de: "Gemeinschaftsküche" },
+    alt: {
+      pl: "Wspólny aneks kuchenny",
+      en: "Shared kitchenette",
+      de: "Gemeinschaftsküche",
+    },
     category: "kitchen",
   },
   {
@@ -562,12 +567,20 @@ export const galleryItems: GalleryItem[] = [
   },
   {
     src: h("DJI_0368.JPG"),
-    alt: { pl: "Zawóz z lotu ptaka", en: "Zawóz from above", de: "Zawóz aus der Luft" },
+    alt: {
+      pl: "Zawóz z lotu ptaka",
+      en: "Zawóz from above",
+      de: "Zawóz aus der Luft",
+    },
     category: "aerial",
   },
   {
     src: a(2, "DSC_9045.jpg"),
-    alt: { pl: "Sypialnia apartamentu nr 2", en: "Apartment 2 · bedroom", de: "Apartment 2 · Schlafzimmer" },
+    alt: {
+      pl: "Sypialnia apartamentu nr 2",
+      en: "Apartment 2 · bedroom",
+      de: "Apartment 2 · Schlafzimmer",
+    },
     span: "wide",
     category: "apartment",
   },
@@ -578,7 +591,11 @@ export const galleryItems: GalleryItem[] = [
   },
   {
     src: r(4, "DSC_8940.jpg"),
-    alt: { pl: "Pokój nr 4 · rodzinny", en: "Room 4 · family", de: "Zimmer 4 · Familie" },
+    alt: {
+      pl: "Pokój nr 4 · rodzinny",
+      en: "Room 4 · family",
+      de: "Zimmer 4 · Familie",
+    },
     category: "rooms",
   },
   {
@@ -589,13 +606,21 @@ export const galleryItems: GalleryItem[] = [
   },
   {
     src: h("DJI_0376.JPG"),
-    alt: { pl: "Bieszczady z lotu ptaka", en: "Bieszczady from above", de: "Bieszczady aus der Luft" },
+    alt: {
+      pl: "Bieszczady z lotu ptaka",
+      en: "Bieszczady from above",
+      de: "Bieszczady aus der Luft",
+    },
     span: "wide",
     category: "aerial",
   },
   {
     src: a(1, "DSC_8918.jpg"),
-    alt: { pl: "Apartament nr 1 · szczegóły", en: "Apartment 1 · details", de: "Apartment 1 · Details" },
+    alt: {
+      pl: "Apartament nr 1 · szczegóły",
+      en: "Apartment 1 · details",
+      de: "Apartment 1 · Details",
+    },
     category: "apartment",
   },
   {
@@ -605,30 +630,171 @@ export const galleryItems: GalleryItem[] = [
   },
   {
     src: h("DJI_0391.JPG"),
-    alt: { pl: "Dom w otoczeniu natury", en: "House amid nature", de: "Haus inmitten der Natur" },
+    alt: {
+      pl: "Dom w otoczeniu natury",
+      en: "House amid nature",
+      de: "Haus inmitten der Natur",
+    },
     span: "wide",
     category: "aerial",
   },
   {
     src: a(2, "DSC_9067.jpg"),
-    alt: { pl: "Apartament nr 2 · kuchnia", en: "Apartment 2 · kitchen", de: "Apartment 2 · Küche" },
+    alt: {
+      pl: "Apartament nr 2 · kuchnia",
+      en: "Apartment 2 · kitchen",
+      de: "Apartment 2 · Küche",
+    },
     category: "apartment",
   },
   {
     src: k("DSC_9026.jpg"),
-    alt: { pl: "Miejsce na wspólne śniadania", en: "Space for shared breakfasts", de: "Bereich für gemeinsame Frühstücke" },
+    alt: {
+      pl: "Miejsce na wspólne śniadania",
+      en: "Space for shared breakfasts",
+      de: "Bereich für gemeinsame Frühstücke",
+    },
     category: "kitchen",
   },
   {
     src: h("DSC_9097.jpg"),
-    alt: { pl: "Wieczór wokół domu", en: "Evening around the house", de: "Abend rund ums Haus" },
+    alt: {
+      pl: "Wieczór wokół domu",
+      en: "Evening around the house",
+      de: "Abend rund ums Haus",
+    },
     span: "wide",
     category: "house",
   },
   {
     src: r(1, "DSC_9006.jpg"),
-    alt: { pl: "Pokój nr 1 · szczegóły", en: "Room 1 · details", de: "Zimmer 1 · Details" },
+    alt: {
+      pl: "Pokój nr 1 · szczegóły",
+      en: "Room 1 · details",
+      de: "Zimmer 1 · Details",
+    },
     category: "rooms",
+  },
+  {
+    src: r(1, "DSC_9003.jpg"),
+    alt: {
+      pl: "Pokój nr 1 · widok",
+      en: "Room 1 · view",
+      de: "Zimmer 1 · Ansicht",
+    },
+    category: "rooms",
+  },
+  {
+    src: r(1, "DSC_9009.jpg"),
+    alt: {
+      pl: "Pokój nr 1 · łazienka",
+      en: "Room 1 · bathroom",
+      de: "Zimmer 1 · Bad",
+    },
+    span: "tall",
+    category: "rooms",
+  },
+  {
+    src: r(2, "DSC_8991.jpg"),
+    alt: {
+      pl: "Pokój nr 2 · przestrzeń",
+      en: "Room 2 · space",
+      de: "Zimmer 2 · Raum",
+    },
+    category: "rooms",
+  },
+  {
+    src: r(2, "DSC_8993.jpg"),
+    alt: {
+      pl: "Pokój nr 2 · balkon",
+      en: "Room 2 · balcony",
+      de: "Zimmer 2 · Balkon",
+    },
+    category: "rooms",
+  },
+  {
+    src: r(2, "DSC_8998.jpg"),
+    alt: {
+      pl: "Pokój nr 2 · szczegóły",
+      en: "Room 2 · details",
+      de: "Zimmer 2 · Details",
+    },
+    span: "tall",
+    category: "rooms",
+  },
+  {
+    src: r(3, "DSC_8956.jpg"),
+    alt: {
+      pl: "Pokój nr 3 · wnętrze",
+      en: "Room 3 · interior",
+      de: "Zimmer 3 · Innenraum",
+    },
+    category: "rooms",
+  },
+  {
+    src: r(3, "DSC_8957.jpg"),
+    alt: {
+      pl: "Pokój nr 3 · balkon",
+      en: "Room 3 · balcony",
+      de: "Zimmer 3 · Balkon",
+    },
+    category: "rooms",
+  },
+  {
+    src: r(3, "DSC_8961.jpg"),
+    alt: {
+      pl: "Pokój nr 3 · szczegóły",
+      en: "Room 3 · details",
+      de: "Zimmer 3 · Details",
+    },
+    span: "tall",
+    category: "rooms",
+  },
+  {
+    src: r(4, "DSC_8941.jpg"),
+    alt: {
+      pl: "Pokój nr 4 · przestrzeń",
+      en: "Room 4 · space",
+      de: "Zimmer 4 · Raum",
+    },
+    category: "rooms",
+  },
+  {
+    src: r(4, "DSC_8943.jpg"),
+    alt: {
+      pl: "Pokój nr 4 · łóżka",
+      en: "Room 4 · beds",
+      de: "Zimmer 4 · Betten",
+    },
+    category: "rooms",
+  },
+  {
+    src: r(4, "DSC_8948.jpg"),
+    alt: {
+      pl: "Pokój nr 4 · szczegóły",
+      en: "Room 4 · details",
+      de: "Zimmer 4 · Details",
+    },
+    span: "tall",
+    category: "rooms",
+  },
+  {
+    src: a(2, "DSC_9029.jpg"),
+    alt: {
+      pl: "Apartament większy · sypialnia",
+      en: "Larger apartment · bedroom",
+      de: "Größeres Apartment · Schlafzimmer",
+    },
+    category: "apartment",
+  },
+  {
+    src: a(2, "DSC_9035.jpg"),
+    alt: {
+      pl: "Apartament większy · wnętrze",
+      en: "Larger apartment · interior",
+      de: "Größeres Apartment · Innenraum",
+    },
+    category: "apartment",
   },
 ];
 

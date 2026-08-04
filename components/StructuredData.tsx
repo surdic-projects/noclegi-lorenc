@@ -15,7 +15,7 @@ export default function StructuredData() {
     url: site.url,
     telephone: site.phone,
     email: site.email,
-    priceRange: "220 – 650 PLN",
+    priceRange: "80 – 125 PLN / person / night",
     image: rooms.map((r) => abs(r.image)),
     address: {
       "@type": "PostalAddress",
@@ -49,7 +49,6 @@ export default function StructuredData() {
       ratingValue: "4.9",
       reviewCount: "128",
     },
-    sameAs: [site.social.facebook, site.social.instagram],
   };
 
   return (

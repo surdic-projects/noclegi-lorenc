@@ -1,11 +1,11 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { MapPin, Users, Heart, TreePine } from "lucide-react";
+import { MapPin, Users, UtensilsCrossed, TreePine } from "lucide-react";
 import type { Locale } from "@/lib/site";
 import { getDictionary } from "@/lib/i18n";
 
-const icons = [MapPin, Users, Heart, TreePine];
+const icons = [MapPin, Users, UtensilsCrossed, TreePine];
 
 export default function WhyUs({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);

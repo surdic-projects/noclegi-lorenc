@@ -22,8 +22,13 @@ export default function RoomCard({ room, locale, index = 0 }: Props) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
       transition={{ duration: 0.6, delay: index * 0.08 }}
-      className="group overflow-hidden rounded-3xl bg-white shadow-soft transition-all hover:shadow-card"
+      className="group relative overflow-hidden rounded-3xl bg-white shadow-soft transition-all hover:-translate-y-1 hover:shadow-card"
     >
+      <Link
+        href={`${localePath(locale, "accommodation")}#${room.slug}`}
+        aria-label={room.name[locale]}
+        className="absolute inset-0 z-10"
+      />
       <div className="relative aspect-[4/3] overflow-hidden">
         <Image
           src={room.image}
@@ -39,6 +44,9 @@ export default function RoomCard({ room, locale, index = 0 }: Props) {
         )}
         <div className="absolute bottom-4 right-4 rounded-full bg-white/95 px-3 py-1.5 text-sm font-semibold text-charcoal-900 backdrop-blur">
           {dict.common.from} {room.priceFrom} PLN
+          <span className="ml-1 text-[11px] font-normal text-charcoal-500">
+            {dict.common.perNight}
+          </span>
         </div>
       </div>
       <div className="p-6 sm:p-7">
@@ -56,13 +64,10 @@ export default function RoomCard({ room, locale, index = 0 }: Props) {
         <p className="mt-4 text-[14.5px] text-charcoal-700 leading-[1.65] line-clamp-3">
           {room.description[locale]}
         </p>
-        <Link
-          href={localePath(locale, "contact")}
-          className="mt-6 inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-forest-700 transition-colors hover:text-forest-800"
-        >
+        <span className="mt-6 inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-forest-700">
           {dict.accommodation.checkAvailability}
           <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
-        </Link>
+        </span>
       </div>
     </motion.article>
   );

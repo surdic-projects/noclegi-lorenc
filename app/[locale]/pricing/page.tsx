@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Check } from "lucide-react";
 import { isLocale, type Locale } from "@/lib/site";
 import { getDictionary } from "@/lib/i18n";
-import { pricingTiers, seasonalPricing } from "@/lib/data";
+import { pricingTiers } from "@/lib/data";
 import SectionHeading from "@/components/SectionHeading";
 import PricingCard from "@/components/PricingCard";
 import CtaBand from "@/components/CtaBand";
@@ -50,33 +50,6 @@ export default async function PricingPage({
       </section>
 
       <section className="bg-sand-100 py-20 sm:py-24">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            title={dict.pricing.seasonsTitle}
-            align="left"
-          />
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
-            {seasonalPricing.map((s) => (
-              <div
-                key={s.label[safe]}
-                className="rounded-3xl bg-white p-7 shadow-soft"
-              >
-                <h3 className="font-display text-[1.3rem] font-medium text-charcoal-900 leading-tight">
-                  {s.label[safe]}
-                </h3>
-                <p className="mt-2 text-[13px] font-semibold uppercase tracking-[0.12em] text-forest-700">
-                  {s.range[safe]}
-                </p>
-                <p className="mt-4 text-[14px] leading-[1.65] text-charcoal-600">
-                  {s.note[safe]}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="py-20 sm:py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 grid gap-10 lg:grid-cols-2">
           <div className="rounded-3xl bg-sand-100 p-8 sm:p-10">
             <h3

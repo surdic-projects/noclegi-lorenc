@@ -4,7 +4,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL("https://noclegi-lorenc.pl"),
   title: {
-    default: "Noclegi Jola i Adam Lorenc — Zawóz, Bieszczady",
+    default: "Noclegi Jolanta i Adam Lorenc — Zawóz, Bieszczady",
     template: "%s · Noclegi Lorenc",
   },
 };
