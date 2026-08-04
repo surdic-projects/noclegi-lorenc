@@ -34,8 +34,10 @@ jobs:
         env:
           # Project page URL is https://<user>.github.io/<repo>/ so the app
           # must be served under /<repo>. Override with the repo variable
-          # GH_PAGES_BASE_PATH (set to "") for user/org pages or a custom domain.
-          GH_PAGES_BASE_PATH: ${{ vars.GH_PAGES_BASE_PATH || '/noclegi-lorenc' }}
+          # NEXT_PUBLIC_BASE_PATH (set to "") for user/org pages or a custom
+          # domain. Used by both next.config.ts (basePath) and lib/asset.ts
+          # (public asset URLs).
+          NEXT_PUBLIC_BASE_PATH: ${{ vars.NEXT_PUBLIC_BASE_PATH || '/noclegi-lorenc' }}
         run: npm run build
 
       - name: Upload artifact

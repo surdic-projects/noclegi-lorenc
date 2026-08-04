@@ -1,4 +1,5 @@
 import type { Locale } from "./site";
+import { asset } from "./asset";
 
 export type Translated = Record<Locale, string>;
 
@@ -30,12 +31,14 @@ export type Room = {
   priceFrom: number;
 };
 
-// Prefix helpers keep the data below readable.
-const r = (n: 1 | 2 | 3 | 4, file: string) => `/photos/rooms/room-${n}/${file}`;
+// Prefix helpers keep the data below readable. asset() prepends the deploy
+// basePath (empty in dev, "/noclegi-lorenc" on GitHub Pages).
+const r = (n: 1 | 2 | 3 | 4, file: string) =>
+  asset(`/photos/rooms/room-${n}/${file}`);
 const a = (n: 1 | 2, file: string) =>
-  `/photos/apartments/apartment-${n}/${file}`;
-const k = (file: string) => `/photos/kitchenette/${file}`;
-const h = (file: string) => `/photos/house/${file}`;
+  asset(`/photos/apartments/apartment-${n}/${file}`);
+const k = (file: string) => asset(`/photos/kitchenette/${file}`);
+const h = (file: string) => asset(`/photos/house/${file}`);
 
 export const rooms: Room[] = [
   {

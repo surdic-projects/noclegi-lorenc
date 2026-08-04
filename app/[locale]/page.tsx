@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { isLocale, type Locale } from "@/lib/site";
 import { getDictionary, localePath } from "@/lib/i18n";
+import { asset } from "@/lib/asset";
 import { rooms, attractions } from "@/lib/data";
 import Hero from "@/components/Hero";
 import SectionHeading from "@/components/SectionHeading";
@@ -43,7 +44,7 @@ export async function generateMetadata({
       locale: safe,
       images: [
         {
-          url: "/photos/house/DJI_0391.JPG",
+          url: asset("/photos/house/DJI_0391.JPG"),
           width: 1200,
           height: 630,
           alt: "Noclegi Lorenc — dom w Zawozie z lotu ptaka",

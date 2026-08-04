@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import { Phone, ArrowRight } from "lucide-react";
 import { site, type Locale } from "@/lib/site";
 import { getDictionary, localePath } from "@/lib/i18n";
+import { asset } from "@/lib/asset";
 
 type Props = { locale: Locale };
 
@@ -15,7 +16,7 @@ export default function Hero({ locale }: Props) {
   return (
     <section className="relative h-[100svh] min-h-[640px] w-full overflow-hidden bg-charcoal-900">
       <Image
-        src="/photos/house/DJI_0391.JPG"
+        src={asset("/photos/house/DJI_0391.JPG")}
         alt="Noclegi Lorenc — dom w Zawozie z lotu ptaka"
         fill
         priority

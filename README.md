@@ -102,12 +102,12 @@ The site is exported as fully static HTML (`output: "export"` in `next.config.ts
 
 ### Custom domain / user pages
 
-By default the workflow serves the app under `/noclegi-lorenc` (matches the repo name for project-page URLs). If you attach a custom domain or move to a user/org page, add a repo variable `GH_PAGES_BASE_PATH` set to an empty string.
+By default the workflow serves the app under `/noclegi-lorenc` (matches the repo name for project-page URLs). If you attach a custom domain or move to a user/org page, add a repo variable `NEXT_PUBLIC_BASE_PATH` set to an empty string.
 
 ### Local static build
 
 ```bash
-GH_PAGES_BASE_PATH="" npm run build
+NEXT_PUBLIC_BASE_PATH="" npm run build
 npx serve out
 ```
 

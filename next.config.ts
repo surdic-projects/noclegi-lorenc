@@ -1,10 +1,11 @@
 import type { NextConfig } from "next";
 
 // Static export for GitHub Pages hosting.
-// GH_PAGES_BASE_PATH is set by the deploy workflow to the repo name
+// NEXT_PUBLIC_BASE_PATH is set by the deploy workflow to the repo name
 // (e.g. "/noclegi-lorenc") for project-page URLs. Leave empty for
-// user/org pages or a custom domain.
-const basePath = process.env.GH_PAGES_BASE_PATH ?? "";
+// user/org pages or a custom domain. Shared with lib/asset.ts so
+// hardcoded /public paths pick up the same prefix.
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
