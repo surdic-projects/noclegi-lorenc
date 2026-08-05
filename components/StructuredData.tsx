@@ -47,7 +47,7 @@ export default function StructuredData() {
     aggregateRating: {
       "@type": "AggregateRating",
       ratingValue: "4.9",
-      reviewCount: "128",
+      reviewCount: "80",
     },
   };
 

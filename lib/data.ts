@@ -816,33 +816,33 @@ export type Review = {
 
 export const reviews: Review[] = [
   {
-    author: "Anna & Marek",
+    author: "Kamil Winiarski",
     country: "pl",
     rating: 5,
     text: {
-      pl: "Cudowne miejsce, serdeczni gospodarze, czyste pokoje i bajeczne widoki. Wracamy w przyszłym roku!",
-      en: "A wonderful place — warm hosts, spotless rooms and breathtaking views. We are coming back next year!",
-      de: "Ein wunderbarer Ort — herzliche Gastgeber, saubere Zimmer und traumhafte Aussicht. Wir kommen nächstes Jahr wieder!",
+      pl: "Komfortowe pokoje z nowym wyposażeniem. Całe miejsce czyste i schludne. Dobry kontakt z właścicielami. Polecam.",
+      en: "Comfortable rooms with brand-new furnishings. The whole place is clean and tidy. Good communication with the hosts. Recommended.",
+      de: "Komfortable Zimmer mit neuer Ausstattung. Alles sauber und ordentlich. Guter Kontakt zu den Gastgebern. Empfehlenswert.",
     },
   },
   {
-    author: "Familie Becker",
-    country: "de",
+    author: "Natalia Wolska",
+    country: "pl",
     rating: 5,
     text: {
-      pl: "Idealne miejsce dla rodzin. Apartament był przestronny, a dzieci uwielbiały ogród.",
-      en: "Perfect for families. The apartment was spacious and our kids loved the garden.",
-      de: "Perfekt für Familien. Das Apartment war geräumig, und unsere Kinder liebten den Garten.",
+      pl: "Polecam! Przytulne, czyste pokoje, dobrze wyposażona kuchnia, zadbany, przepiękny ogród. Świetna lokalizacja niedaleko jeziora. Cisza, spokój. Idealne miejsce na wypoczynek. Właściciele przesympatyczni! Z przyjemnością będziemy tam wracać ❤️",
+      en: "Highly recommended! Cosy, clean rooms, a well-equipped kitchen, and a beautifully kept garden. Great location close to the lake. Peace and quiet — the perfect place to unwind. The hosts are lovely! We'll happily be back ❤️",
+      de: "Sehr empfehlenswert! Gemütliche, saubere Zimmer, eine gut ausgestattete Küche und ein wunderschön gepflegter Garten. Tolle Lage am See. Ruhe und Erholung pur — der perfekte Ort zum Entspannen. Die Gastgeber sind super sympathisch! Wir kommen gerne wieder ❤️",
     },
   },
   {
-    author: "Sarah & James",
-    country: "en",
+    author: "Tomasz Tomaszko",
+    country: "pl",
     rating: 5,
     text: {
-      pl: "Najlepsza baza na zwiedzanie Bieszczadów. Jezioro w zasięgu spaceru, kawa rano na balkonie — magia.",
-      en: "The best base for exploring Bieszczady. Lake within a walk, morning coffee on the balcony — pure magic.",
-      de: "Die beste Basis, um die Bieszczady zu entdecken. See zu Fuß erreichbar, Morgenkaffee auf dem Balkon — magisch.",
+      pl: "Gorąco polecam. Obiekt położony w bardzo dobrej lokalizacji — blisko sklep, karczma, wypożyczalnia sprzętu wodnego i jazdy konnej. Okolica cicha i spokojna. Pokoje czyste i przestronne. Właścicielka przesympatyczna. Wracamy tutaj za rok.",
+      en: "Highly recommended. Great location — shop, inn, water-sports rental and horse riding all nearby. The area is quiet and peaceful. Rooms are clean and spacious. The host is lovely. We'll be back next year.",
+      de: "Sehr empfehlenswert. Tolle Lage — Laden, Wirtshaus, Bootsverleih und Reitmöglichkeit gleich in der Nähe. Ruhige, friedliche Umgebung. Sauber und geräumige Zimmer. Die Gastgeberin ist super sympathisch. Nächstes Jahr sind wir wieder da.",
     },
   },
 ];
