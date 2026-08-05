@@ -15,7 +15,9 @@ export type Amenity =
   | "balcony"
   | "garden"
   | "bbq"
-  | "family";
+  | "family"
+  | "hairDryer"
+  | "iron";
 
 export type Room = {
   slug: string;
@@ -53,11 +55,11 @@ export const rooms: Room[] = [
       de: "Doppelbett + Einzelbett",
     },
     description: {
-      pl: "Przytulny trzyosobowy pokój z prywatną łazienką, idealny dla par szukających spokoju po dniu pełnym wrażeń.",
-      en: "A cosy triple room with a private bathroom — perfect for couples looking to wind down after a full day of adventures.",
-      de: "Gemütliches Dreibettzimmer mit eigenem Bad — ideal für Paare, die nach einem ereignisreichen Tag zur Ruhe kommen möchten.",
+      pl: "Przytulny pokój trzyosobowy z dwoma łóżkami i prywatną łazienką.",
+      en: "A cosy triple room with two beds and a private bathroom.",
+      de: "Gemütliches Dreibettzimmer mit zwei Betten und eigenem Bad.",
     },
-    amenities: ["bath", "wifi", "tv", "heating", "parking", "garden"],
+    amenities: ["bath", "wifi", "tv", "heating", "parking", "garden", "bbq"],
     image: r(1, "DSC_9001.jpg"),
     gallery: [
       r(1, "DSC_9001.jpg"),
@@ -79,11 +81,11 @@ export const rooms: Room[] = [
       de: "Doppelbett + Einzelbett",
     },
     description: {
-      pl: "Pokój trzyosobowy z balkonem i prywatną łazienką.",
-      en: "A triple room with a balcony and a private bathroom.",
-      de: "Dreibettzimmer mit Balkon und eigenem Bad.",
+      pl: "Pokój trzyosobowy z dwoma łóżkami, balkonem i prywatną łazienką.",
+      en: "A triple room with two beds, a balcony and a private bathroom.",
+      de: "Dreibettzimmer mit zwei Betten, Balkon und eigenem Bad.",
     },
-    amenities: ["bath", "wifi", "tv", "heating", "parking", "balcony"],
+    amenities: ["bath", "wifi", "tv", "heating", "parking", "balcony", "bbq"],
     image: r(2, "DSC_8987.jpg"),
     gallery: [
       r(2, "DSC_8987.jpg"),
@@ -116,7 +118,7 @@ export const rooms: Room[] = [
       "heating",
       "parking",
       "balcony",
-      "family",
+      "bbq",
     ],
     image: r(3, "DSC_8951.jpg"),
     gallery: [
@@ -143,7 +145,7 @@ export const rooms: Room[] = [
       en: "A comfortable double room with a private bathroom — also suitable for a couple travelling with a small child.",
       de: "Gemütliches Doppelzimmer mit eigenem Bad — auch für ein Paar mit Kleinkind geeignet.",
     },
-    amenities: ["bath", "wifi", "tv", "heating", "parking", "family", "garden"],
+    amenities: ["bath", "wifi", "tv", "heating", "parking", "garden", "bbq"],
     image: r(4, "DSC_8940.jpg"),
     gallery: [
       r(4, "DSC_8940.jpg"),
@@ -164,9 +166,9 @@ export const rooms: Room[] = [
     occupancy: 4,
     size: 30,
     bedConfig: {
-      pl: "Łóżko małżeńskie + rozkładany narożnik",
-      en: "Double bed + corner sofa bed",
-      de: "Doppelbett + Eck-Schlafsofa",
+      pl: "Sypialnia: łóżko małżeńskie · Salon: rozkładany narożnik",
+      en: "Bedroom: double bed · Living room: corner sofa bed",
+      de: "Schlafzimmer: Doppelbett · Wohnzimmer: Eck-Schlafsofa",
     },
     description: {
       pl: "Komfortowy apartament z osobną sypialnią z łazienką, salonem oraz w pełni wyposażonym aneksem kuchennym.",
@@ -183,6 +185,8 @@ export const rooms: Room[] = [
       "parking",
       "garden",
       "bbq",
+      "hairDryer",
+      "iron",
     ],
     image: a(1, "DSC_8913.jpg"),
     gallery: [
@@ -227,6 +231,8 @@ export const rooms: Room[] = [
       "balcony",
       "garden",
       "bbq",
+      "hairDryer",
+      "iron",
     ],
     image: a(2, "DSC_9040.jpg"),
     gallery: [
@@ -264,7 +270,7 @@ export const attractions: Attraction[] = [
       de: "Solina-See",
     },
     summary: {
-      pl: "Największy sztuczny zbiornik wodny w Polsce. Plażowanie, rejsy statkiem, kajaki, żaglówki i romantyczne zachody słońca nad wodą.",
+      pl: "Największy sztuczny zbiornik wodny w Polsce. Plażowanie, rowerki wodne, żaglówki i odkrywanie dzikich zatoczek. Wszystko to na wyciągnięcie ręki.",
       en: "Poland's largest reservoir. Beaches, boat cruises, kayaking, sailing and unforgettable sunsets over the water.",
       de: "Polens größtes Stausee. Strände, Schiffsfahrten, Kajak, Segeln und traumhafte Sonnenuntergänge.",
     },
@@ -285,17 +291,17 @@ export const attractions: Attraction[] = [
       de: "Polens größter Staudamm mit einer Gondelbahn, die einen atemberaubenden Blick auf den Solina-See bietet.",
     },
     distance: {
-      pl: "15 min autem",
-      en: "15 min by car",
-      de: "15 Min. mit dem Auto",
+      pl: "30 min autem",
+      en: "30 min by car",
+      de: "30 Min. mit dem Auto",
     },
-    image: unsplash("photo-1518609878373-06d740f60d8b"),
+    image: "/photos/attractions/zapora.jpg",
     tag: { pl: "Atrakcja", en: "Sightseeing", de: "Sehenswert" },
   },
   {
     slug: "szlaki-bieszczadzkie",
     title: {
-      pl: "Szlaki Bieszczadzkie",
+      pl: "Bieszczadzkie szlaki",
       en: "Bieszczady Hiking Trails",
       de: "Wanderwege Bieszczady",
     },
@@ -309,7 +315,7 @@ export const attractions: Attraction[] = [
       en: "30–60 min by car",
       de: "30–60 Min. mit dem Auto",
     },
-    image: unsplash("photo-1464822759023-fed622ff2c3b"),
+    image: "/photos/attractions/szlaki.jpg",
     tag: { pl: "Góry", en: "Mountains", de: "Berge" },
   },
   {
@@ -320,12 +326,12 @@ export const attractions: Attraction[] = [
       de: "Angeln",
     },
     summary: {
-      pl: "Solińskie sumy, sandacze i szczupaki — łowisko docenione przez wędkarzy z całej Polski.",
-      en: "Solina catfish, zander and pike — a fishery prized by anglers from all over Poland.",
-      de: "Solina-Welse, Zander und Hechte — ein bei Anglern aus ganz Polen geschätztes Revier.",
+      pl: "Prawdziwy raj dla pasjonatów wędkarstwa. Solińskie wody od lat przyciągają wędkarzy z całej Polski.",
+      en: "A true paradise for fishing enthusiasts. The waters of Solina have been drawing anglers from all over Poland for years.",
+      de: "Ein wahres Paradies für Angelfreunde. Die Gewässer von Solina ziehen seit Jahren Angler aus ganz Polen an.",
     },
     distance: { pl: "Nad jeziorem", en: "Lakeside", de: "Am See" },
-    image: unsplash("photo-1445052693974-31f6cb37e0ae"),
+    image: "/photos/attractions/wedkowanie.jpg",
     tag: { pl: "Hobby", en: "Hobby", de: "Hobby" },
   },
   {
@@ -336,14 +342,14 @@ export const attractions: Attraction[] = [
       de: "Reiten",
     },
     summary: {
-      pl: "Stadniny huculskie w okolicy oferują przejażdżki dla początkujących i dłuższe wyprawy w góry.",
-      en: "Local Hutsul stud farms offer rides for beginners and longer mountain expeditions.",
-      de: "Huzulen-Gestüte in der Umgebung bieten Ausritte für Anfänger und längere Touren in die Berge.",
+      pl: "W okolicy oferowane są usługi jeździeckie zarówno dla dzieci, jak i dorosłych.",
+      en: "Horse-riding services in the area are available for both children and adults.",
+      de: "In der Umgebung werden Reitangebote für Kinder und Erwachsene angeboten.",
     },
     distance: {
-      pl: "10–20 min autem",
-      en: "10–20 min by car",
-      de: "10–20 Min. mit dem Auto",
+      pl: "5 min pieszo",
+      en: "5 min walk",
+      de: "5 Min. zu Fuß",
     },
     image: unsplash("photo-1553284965-83fd3e82fa5a"),
     tag: { pl: "Natura", en: "Nature", de: "Natur" },
@@ -356,32 +362,32 @@ export const attractions: Attraction[] = [
       de: "Aussichtspunkte",
     },
     summary: {
-      pl: "Korona Solińska, Jawor, Markowska — miejsca, w których złapiesz najlepsze zdjęcia z wakacji.",
-      en: "Korona Solińska, Jawor, Markowska — spots that deliver your best holiday photos.",
-      de: "Korona Solińska, Jawor, Markowska — Plätze für die schönsten Urlaubsfotos.",
+      pl: "Holica, Korbania, Jeleniowate — kultowe punkty widokowe z niezapomnianym krajobrazem.",
+      en: "Holica, Korbania, Jeleniowate — iconic viewpoints with unforgettable scenery.",
+      de: "Holica, Korbania, Jeleniowate — kultige Aussichtspunkte mit unvergesslicher Landschaft.",
     },
     distance: {
       pl: "10–40 min autem",
       en: "10–40 min by car",
       de: "10–40 Min. mit dem Auto",
     },
-    image: unsplash("photo-1483728642387-6c3bdd6c93e5"),
+    image: "/photos/attractions/widokowe.jpg",
     tag: { pl: "Widoki", en: "Views", de: "Aussicht" },
   },
   {
     slug: "restauracje",
     title: {
-      pl: "Lokalne restauracje",
-      en: "Local Restaurants",
-      de: "Lokale Restaurants",
+      pl: "Lokalne karczmy",
+      en: "Local Inns",
+      de: "Lokale Wirtshäuser",
     },
     summary: {
-      pl: "Karpackie pierogi, ryby z grilla nad jeziorem i kuchnia łemkowska — chętnie polecimy nasze ulubione miejsca.",
-      en: "Carpathian dumplings, lakeside grilled fish and Lemko cuisine — we'll happily share our favourite spots.",
-      de: "Karpaten-Pierogi, gegrillter Fisch am See und lemkische Küche — wir empfehlen gern unsere Lieblingsorte.",
+      pl: "Świeży pstrąg, proziaki i fuczki. Tradycyjne bieszczadzkie smaki, których trzeba spróbować podczas pobytu.",
+      en: "Fresh trout, proziaki and fuczki. Traditional Bieszczady flavours you have to try during your stay.",
+      de: "Frische Forelle, Proziaki und Fuczki. Traditionelle Bieszczady-Spezialitäten, die man während des Aufenthalts probieren muss.",
     },
     distance: { pl: "5–10 min", en: "5–10 min", de: "5–10 Min." },
-    image: unsplash("photo-1414235077428-338989a2e8c0"),
+    image: "/photos/attractions/pstrag.jpeg",
     tag: { pl: "Smaki", en: "Food", de: "Kulinarisches" },
   },
 ];

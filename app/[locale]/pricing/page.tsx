@@ -50,8 +50,8 @@ export default async function PricingPage({
       </section>
 
       <section className="bg-sand-100 py-20 sm:py-24">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 grid gap-10 lg:grid-cols-2">
-          <div className="rounded-3xl bg-sand-100 p-8 sm:p-10">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+          <div className="rounded-3xl bg-white p-8 sm:p-10 shadow-soft">
             <h3
               className="font-display text-[1.65rem] font-medium text-charcoal-900 leading-tight"
               style={{ letterSpacing: "-0.02em" }}
@@ -72,17 +72,6 @@ export default async function PricingPage({
                 </li>
               ))}
             </ul>
-          </div>
-          <div className="rounded-3xl bg-forest-800 p-8 sm:p-10 text-white">
-            <h3
-              className="font-display text-[1.65rem] font-medium leading-tight"
-              style={{ letterSpacing: "-0.02em" }}
-            >
-              {dict.pricing.familyTitle}
-            </h3>
-            <p className="mt-4 text-[14.5px] text-forest-50/85 leading-[1.65]">
-              {dict.pricing.familyBody}
-            </p>
           </div>
         </div>
       </section>

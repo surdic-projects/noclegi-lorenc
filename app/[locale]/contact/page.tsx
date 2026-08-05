@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import { Phone, Mail, MapPin, MessageCircle } from "lucide-react";
+import { Phone, Mail, MapPin, MessageCircle, ArrowRight } from "lucide-react";
 import { site, isLocale, type Locale } from "@/lib/site";
 import { getDictionary } from "@/lib/i18n";
 import SectionHeading from "@/components/SectionHeading";
-import BookingForm from "@/components/BookingForm";
 
 export async function generateMetadata({
   params,
@@ -25,6 +24,28 @@ export default async function ContactPage({
   const safe: Locale = isLocale(locale) ? locale : "pl";
   const dict = getDictionary(safe);
 
+  const quickContact = [
+    {
+      icon: Phone,
+      label: dict.contact.phoneLine,
+      value: site.phone,
+      href: `tel:${site.phoneRaw}`,
+    },
+    {
+      icon: MessageCircle,
+      label: dict.contact.whatsappLine,
+      value: site.whatsapp,
+      href: `https://wa.me/${site.whatsappRaw}`,
+      external: true,
+    },
+    {
+      icon: Mail,
+      label: dict.contact.emailLine,
+      value: site.email,
+      href: `mailto:${site.email}`,
+    },
+  ];
+
   return (
     <>
       <section className="bg-sand-100 pt-36 pb-16 sm:pt-44 sm:pb-20">
@@ -39,7 +60,78 @@ export default async function ContactPage({
 
       <section className="py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid gap-10 lg:grid-cols-[1.4fr_1fr]">
-          <BookingForm locale={safe} />
+          <div className="space-y-6">
+            <div className="rounded-3xl bg-white p-6 sm:p-8 shadow-soft">
+              <h3
+                className="font-display text-[1.65rem] font-medium text-charcoal-900 leading-tight"
+                style={{ letterSpacing: "-0.02em" }}
+              >
+                {dict.contact.howToBookTitle}
+              </h3>
+              <ol className="mt-6 space-y-5">
+                {dict.contact.howToBookSteps.map((step) => (
+                  <li key={step.title} className="flex items-start gap-4">
+                    <ArrowRight
+                      size={18}
+                      className="mt-1 shrink-0 text-forest-700"
+                    />
+                    <div>
+                      <div className="font-semibold text-charcoal-900">
+                        {step.title}
+                      </div>
+                      <p className="mt-1 text-[14.5px] leading-[1.65] text-charcoal-600">
+                        {step.body}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+
+              <div className="mt-8 grid gap-3 sm:grid-cols-3">
+                {quickContact.map(({ icon: Icon, label, value, href, external }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    target={external ? "_blank" : undefined}
+                    rel={external ? "noopener" : undefined}
+                    className="flex flex-col items-start gap-2 rounded-2xl border border-forest-100 bg-forest-50/40 p-4 transition-all hover:border-forest-300 hover:bg-forest-50"
+                  >
+                    <Icon size={20} className="text-forest-700" />
+                    <div>
+                      <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-forest-700">
+                        {label}
+                      </div>
+                      <div className="mt-1 text-[14px] font-semibold text-charcoal-900">
+                        {value}
+                      </div>
+                    </div>
+                  </a>
+                ))}
+              </div>
+            </div>
+
+            <div className="rounded-3xl bg-white p-6 sm:p-8 shadow-soft">
+              <h3
+                className="font-display text-[1.65rem] font-medium text-charcoal-900 leading-tight"
+                style={{ letterSpacing: "-0.02em" }}
+              >
+                {dict.contact.practicalTitle}
+              </h3>
+              <dl className="mt-6 divide-y divide-charcoal-100">
+                {dict.contact.practicalItems.map((item) => (
+                  <div
+                    key={item.label}
+                    className="flex items-center justify-between gap-4 py-3 text-[14.5px]"
+                  >
+                    <dt className="text-charcoal-500">{item.label}</dt>
+                    <dd className="text-right font-medium text-charcoal-900">
+                      {item.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </div>
 
           <aside className="space-y-5">
             <div className="rounded-3xl bg-forest-900 p-8 text-white shadow-soft">

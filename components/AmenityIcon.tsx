@@ -11,6 +11,8 @@ import {
   Flame,
   Baby,
   MountainSnow,
+  Wind,
+  Shirt,
   type LucideIcon,
 } from "lucide-react";
 import type { Amenity } from "@/lib/data";
@@ -28,6 +30,8 @@ const map: Record<Amenity, LucideIcon> = {
   garden: Trees,
   bbq: Flame,
   family: Baby,
+  hairDryer: Wind,
+  iron: Shirt,
 };
 
 export default function AmenityIcon({
