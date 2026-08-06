@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Phone, Mail, MapPin, MessageCircle, ArrowRight } from "lucide-react";
 import { site, isLocale, type Locale } from "@/lib/site";
 import { getDictionary } from "@/lib/i18n";
+import { buildMetadata } from "@/lib/seo";
 import SectionHeading from "@/components/SectionHeading";
 
 export async function generateMetadata({
@@ -12,7 +13,12 @@ export async function generateMetadata({
   const { locale } = await params;
   const safe: Locale = isLocale(locale) ? locale : "pl";
   const dict = getDictionary(safe);
-  return { title: dict.contact.title, description: dict.contact.lead };
+  return buildMetadata({
+    locale: safe,
+    page: "contact",
+    title: dict.seo.contactTitle,
+    description: dict.seo.contactDescription,
+  });
 }
 
 export default async function ContactPage({

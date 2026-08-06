@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { isLocale, type Locale } from "@/lib/site";
 import { getDictionary } from "@/lib/i18n";
+import { buildMetadata } from "@/lib/seo";
 import { rooms } from "@/lib/data";
 import SectionHeading from "@/components/SectionHeading";
 import RoomDetail from "@/components/RoomDetail";
@@ -14,10 +15,16 @@ export async function generateMetadata({
   const { locale } = await params;
   const safe: Locale = isLocale(locale) ? locale : "pl";
   const dict = getDictionary(safe);
-  return {
-    title: dict.accommodation.title,
-    description: dict.accommodation.lead,
-  };
+  return buildMetadata({
+    locale: safe,
+    page: "accommodation",
+    title: dict.seo.accommodationTitle,
+    description: dict.seo.accommodationDescription,
+    image: {
+      src: rooms[0].image,
+      alt: rooms[0].name[safe],
+    },
+  });
 }
 
 export default async function AccommodationPage({

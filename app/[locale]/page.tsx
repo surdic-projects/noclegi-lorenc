@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { isLocale, type Locale } from "@/lib/site";
 import { getDictionary, localePath } from "@/lib/i18n";
-import { asset } from "@/lib/asset";
+import { buildMetadata } from "@/lib/seo";
 import { rooms, attractions } from "@/lib/data";
 import Hero from "@/components/Hero";
 import SectionHeading from "@/components/SectionHeading";
@@ -21,37 +21,12 @@ export async function generateMetadata({
   const { locale } = await params;
   const safe: Locale = isLocale(locale) ? locale : "pl";
   const dict = getDictionary(safe);
-  const titles: Record<Locale, string> = {
-    pl: "Noclegi nad Soliną — pokoje i apartament w Zawozie",
-    en: "Lake Solina Accommodation — rooms & apartment in Zawóz",
-    de: "Unterkunft am Solina-See — Zimmer & Apartment in Zawóz",
-  };
-  return {
-    title: titles[safe],
-    description: dict.home.heroSubtitle,
-    alternates: {
-      canonical: localePath(safe),
-      languages: {
-        pl: "/pl",
-        en: "/en",
-        de: "/de",
-      },
-    },
-    openGraph: {
-      title: titles[safe],
-      description: dict.home.heroSubtitle,
-      type: "website",
-      locale: safe,
-      images: [
-        {
-          url: asset("/photos/house/DJI_0391.JPG"),
-          width: 1200,
-          height: 630,
-          alt: "Noclegi Lorenc — dom w Zawozie z lotu ptaka",
-        },
-      ],
-    },
-  };
+  return buildMetadata({
+    locale: safe,
+    page: "home",
+    title: dict.seo.homeTitle,
+    description: dict.seo.homeDescription,
+  });
 }
 
 export default async function HomePage({

@@ -21,7 +21,15 @@ export default async function LocaleLayout({
 
   return (
     <>
-      <StructuredData />
+      {/* Root <html> is set once in app/layout.tsx; sync `lang` per locale here
+          so crawlers and screen readers see the actual page language. */}
+      <script
+        // eslint-disable-next-line react/no-danger
+        dangerouslySetInnerHTML={{
+          __html: `document.documentElement.lang=${JSON.stringify(safeLocale)};`,
+        }}
+      />
+      <StructuredData locale={safeLocale} />
       <Navigation locale={safeLocale} />
       <main className="min-h-screen">{children}</main>
       <Footer locale={safeLocale} />

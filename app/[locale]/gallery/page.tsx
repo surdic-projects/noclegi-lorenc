@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { isLocale, type Locale } from "@/lib/site";
 import { getDictionary } from "@/lib/i18n";
+import { buildMetadata } from "@/lib/seo";
 import SectionHeading from "@/components/SectionHeading";
 import GalleryGrid from "@/components/GalleryGrid";
 import CtaBand from "@/components/CtaBand";
@@ -13,7 +14,16 @@ export async function generateMetadata({
   const { locale } = await params;
   const safe: Locale = isLocale(locale) ? locale : "pl";
   const dict = getDictionary(safe);
-  return { title: dict.gallery.title, description: dict.gallery.lead };
+  return buildMetadata({
+    locale: safe,
+    page: "gallery",
+    title: dict.seo.galleryTitle,
+    description: dict.seo.galleryDescription,
+    image: {
+      src: "/photos/house/DJI_0357.JPG",
+      alt: dict.gallery.title,
+    },
+  });
 }
 
 export default async function GalleryPage({

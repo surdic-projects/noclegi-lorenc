@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Check } from "lucide-react";
 import { isLocale, type Locale } from "@/lib/site";
 import { getDictionary } from "@/lib/i18n";
+import { buildMetadata } from "@/lib/seo";
 import { pricingTiers } from "@/lib/data";
 import SectionHeading from "@/components/SectionHeading";
 import PricingCard from "@/components/PricingCard";
@@ -15,7 +16,12 @@ export async function generateMetadata({
   const { locale } = await params;
   const safe: Locale = isLocale(locale) ? locale : "pl";
   const dict = getDictionary(safe);
-  return { title: dict.pricing.title, description: dict.pricing.lead };
+  return buildMetadata({
+    locale: safe,
+    page: "pricing",
+    title: dict.seo.pricingTitle,
+    description: dict.seo.pricingDescription,
+  });
 }
 
 export default async function PricingPage({
