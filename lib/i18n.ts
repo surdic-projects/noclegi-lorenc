@@ -211,7 +211,7 @@ export const dictionaries = {
     common: {
       learnMore: "Learn more",
       bookNow: "Book your stay",
-      callUs: "Call for availability",
+      callUs: "Ask about availability",
       from: "from",
       perNight: "/ person / night",
       guests: "guests",
@@ -243,45 +243,44 @@ export const dictionaries = {
     home: {
       heroEyebrow: "Zawóz · Bieszczady · Lake Solina",
       heroTitle: "Your place by Lake Solina",
-      heroSubtitle:
-        "Family-run guesthouse by Jola and Adam Lorenc — 4 rooms and two apartments in the heart of the Bieszczady mountains, 5 minutes from the lake.",
-      whyTitle: "Why stay with us",
+      heroSubtitle: "Comfortable rooms and apartments by Lake Solina.",
+      whyTitle: "Why visit us",
       whySubtitle:
-        "Comfort trusted by hundreds of guests, hosts who know every forest path, and a place that simply makes you want to stay longer.",
+        "A quiet, peaceful spot, a great base for exploring the area, and friendly, helpful hosts.",
       reasons: [
         {
-          title: "5 minutes to the lake",
-          body: "Beach, kayaks and boat cruises — all a short walk from our door.",
+          title: "10 minutes to the lake",
+          body: "A 10-minute walk to the lake — water-sports rental, beach and swimming area.",
         },
         {
-          title: "Family comfort",
-          body: "Spacious apartment and family room, a garden to play in and a BBQ area for long summer evenings.",
+          title: "Guest comfort",
+          body: "Spacious apartments, comfortable rooms and a garden with a BBQ area.",
         },
         {
-          title: "Hosts who care",
-          body: "We share the best trails, restaurants and hidden coves — the way we'd recommend them to friends.",
+          title: "Places to eat",
+          body: "Restaurants and seasonal bars nearby serving delicious home-cooked food.",
         },
         {
-          title: "Quiet surroundings",
-          body: "Silence, forest and Bieszczady sunrises — the perfect base after a day of adventure.",
+          title: "Peaceful surroundings",
+          body: "Quiet, fresh air and picturesque surroundings. The perfect place to unwind.",
         },
       ],
       accommodationTitle: "Rooms & apartments",
       accommodationSubtitle:
-        "Four cosy rooms with private bathrooms and two family apartments — pick what fits your holiday.",
+        "Four cosy rooms with private bathrooms and two family apartments — perfect for a quiet getaway.",
       galleryTitle: "Take a look",
       gallerySubtitle: "A glimpse of our gallery — there is much more inside.",
-      attractionsTitle: "Things to do nearby",
+      attractionsTitle: "Nearby attractions",
       attractionsSubtitle:
-        "Bieszczady and Solina offer endless ideas. We will help you plan the perfect day.",
+        "Get inspired and discover the charm of Zawóz and the surrounding villages.",
       reviewsTitle: "What our guests say",
       ctaTitle: "Ask about availability",
       ctaSubtitle:
-        "We reply within a few hours. You can also call or WhatsApp us — Jola or Adam will always answer.",
+        "We reply within a few hours. You can also call or message us on WhatsApp — we always answer.",
     },
     accommodation: {
       title: "Accommodation",
-      lead: "Four rooms for 2 or 3 guests and two family apartments. All with private bathrooms, Wi-Fi, TV and access to a shared kitchenette.",
+      lead: "Four rooms for 2 or 3 guests and two family apartments. All rooms have private bathrooms, Wi-Fi, TV and access to a shared kitchenette.",
       occupancyLabel: "Guests",
       sizeLabel: "Size",
       bedLabel: "Beds",
@@ -405,7 +404,7 @@ export const dictionaries = {
     common: {
       learnMore: "Mehr erfahren",
       bookNow: "Jetzt buchen",
-      callUs: "Verfügbarkeit anrufen",
+      callUs: "Verfügbarkeit anfragen",
       from: "ab",
       perNight: "/ Person / Nacht",
       guests: "Gäste",
@@ -437,46 +436,45 @@ export const dictionaries = {
     home: {
       heroEyebrow: "Zawóz · Bieszczady · Solina-See",
       heroTitle: "Ihr Platz am Solina-See",
-      heroSubtitle:
-        "Familiengeführte Pension von Jola und Adam Lorenc — 4 Zimmer und zwei Apartments im Herzen der Bieszczady, 5 Minuten vom See entfernt.",
-      whyTitle: "Warum bei uns wohnen",
+      heroSubtitle: "Komfortable Zimmer und Apartments am Solina-See.",
+      whyTitle: "Warum uns besuchen",
       whySubtitle:
-        "Komfort, dem Hunderte Gäste vertrauen, Gastgeber, die jeden Waldweg kennen, und ein Ort, an dem man gern länger bleibt.",
+        "Ein ruhiger, friedlicher Ort, ein idealer Ausgangspunkt für Ausflüge und freundliche, hilfsbereite Gastgeber.",
       reasons: [
         {
-          title: "5 Minuten zum See",
-          body: "Strand, Kajaks und Schiffsausflüge — alles nur wenige Minuten von unserer Tür entfernt.",
+          title: "10 Minuten zum See",
+          body: "10 Minuten zu Fuß zum See — Wassersportverleih, Strand und Badebereich.",
         },
         {
-          title: "Familienkomfort",
-          body: "Geräumiges Apartment und Familienzimmer, Garten zum Spielen und Grillplatz für lange Sommerabende.",
+          title: "Komfort für Gäste",
+          body: "Geräumige Apartments, gemütliche Zimmer und ein Garten mit Grillplatz.",
         },
         {
-          title: "Gastgeber mit Herz",
-          body: "Wir empfehlen die schönsten Wege, Restaurants und versteckten Buchten — wie unter Freunden.",
+          title: "Gastronomie in der Nähe",
+          body: "Restaurants und Saisonbars in der Nähe mit köstlicher hausgemachter Küche.",
         },
         {
           title: "Ruhige Umgebung",
-          body: "Stille, Wald und Bieszczady-Sonnenaufgänge — die perfekte Basis nach einem ereignisreichen Tag.",
+          body: "Ruhe, frische Luft und eine malerische Umgebung. Der perfekte Ort zum Entspannen.",
         },
       ],
       accommodationTitle: "Zimmer & Apartments",
       accommodationSubtitle:
-        "Vier gemütliche Zimmer mit eigenen Bädern und zwei Familienapartments — wählen Sie, was zu Ihrem Urlaub passt.",
+        "Vier gemütliche Zimmer mit eigenen Bädern und zwei Familienapartments — ideal für einen ruhigen Urlaub.",
       galleryTitle: "Werfen Sie einen Blick",
       gallerySubtitle:
         "Ein Ausschnitt unserer Galerie — drinnen sehen Sie noch viel mehr.",
-      attractionsTitle: "Aktivitäten in der Umgebung",
+      attractionsTitle: "Ausflüge in der Umgebung",
       attractionsSubtitle:
-        "Bieszczady und Solina bieten unzählige Möglichkeiten. Wir helfen Ihnen, den perfekten Tag zu planen.",
+        "Lassen Sie sich inspirieren und entdecken Sie die Reize von Zawóz und den umliegenden Orten.",
       reviewsTitle: "Das sagen unsere Gäste",
       ctaTitle: "Verfügbarkeit anfragen",
       ctaSubtitle:
-        "Wir antworten innerhalb weniger Stunden. Sie erreichen uns auch telefonisch oder per WhatsApp — Jola oder Adam sind immer da.",
+        "Wir antworten innerhalb weniger Stunden. Sie erreichen uns auch telefonisch oder per WhatsApp — wir sind immer für Sie da.",
     },
     accommodation: {
       title: "Unterkunft",
-      lead: "Vier Zimmer für 2 oder 3 Personen und zwei Familienapartments. Alle mit eigenem Bad, WLAN, TV und Zugang zur Gemeinschaftsküche.",
+      lead: "Vier Zimmer für 2 oder 3 Personen und zwei Familienapartments. Alle Zimmer verfügen über eigenes Bad, WLAN, TV und Zugang zur Gemeinschaftsküche.",
       occupancyLabel: "Gäste",
       sizeLabel: "Größe",
       bedLabel: "Betten",
