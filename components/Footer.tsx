@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Mail, Phone, MapPin } from "lucide-react";
 import { site, type Locale } from "@/lib/site";
 import { getDictionary, localePath } from "@/lib/i18n";
+import CookieSettingsButton from "./CookieSettingsButton";
 
 type Props = { locale: Locale };
 
@@ -91,11 +92,18 @@ export default function Footer({ locale }: Props) {
           <p>
             © {new Date().getFullYear()} {site.name}. {dict.footer.legal}
           </p>
-          <p>
-            <Link href={localePath(locale, "contact")} className="hover:text-white transition-colors">
+          <div className="flex items-center gap-5">
+            <CookieSettingsButton
+              label={dict.cookies.settingsLabel}
+              className="hover:text-white transition-colors"
+            />
+            <Link
+              href={localePath(locale, "contact")}
+              className="hover:text-white transition-colors"
+            >
               {dict.common.writeUs}
             </Link>
-          </p>
+          </div>
         </div>
       </div>
     </footer>

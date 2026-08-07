@@ -164,6 +164,7 @@ export const dictionaries = {
       accept: "Akceptuję wszystkie",
       reject: "Tylko niezbędne",
       settingsAria: "Ustawienia ciasteczek",
+      settingsLabel: "Ustawienia ciasteczek",
     },
     seo: {
       keywords: [
@@ -367,6 +368,7 @@ export const dictionaries = {
       accept: "Accept all",
       reject: "Essential only",
       settingsAria: "Cookie settings",
+      settingsLabel: "Cookie settings",
     },
     seo: {
       keywords: [
@@ -568,6 +570,7 @@ export const dictionaries = {
       accept: "Alle akzeptieren",
       reject: "Nur essentielle",
       settingsAria: "Cookie-Einstellungen",
+      settingsLabel: "Cookie-Einstellungen",
     },
     seo: {
       keywords: [

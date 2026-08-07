@@ -7,6 +7,7 @@ import type { Locale } from "@/lib/site";
 import { getDictionary } from "@/lib/i18n";
 
 const STORAGE_KEY = "noclegi-lorenc.cookie-consent";
+export const OPEN_EVENT = "cookieconsent:open";
 type Choice = "accepted" | "rejected";
 
 export default function CookieConsent({ locale }: { locale: Locale }) {
@@ -22,6 +23,10 @@ export default function CookieConsent({ locale }: { locale: Locale }) {
       setChoice(stored);
     }
     setReady(true);
+
+    const reopen = () => setChoice(null);
+    window.addEventListener(OPEN_EVENT, reopen);
+    return () => window.removeEventListener(OPEN_EVENT, reopen);
   }, []);
 
   function accept() {
@@ -34,10 +39,6 @@ export default function CookieConsent({ locale }: { locale: Locale }) {
     setChoice("rejected");
   }
 
-  function reopen() {
-    setChoice(null);
-  }
-
   if (!ready) return null;
 
   // GA is only mounted when the visitor has explicitly accepted — nothing is
@@ -45,24 +46,7 @@ export default function CookieConsent({ locale }: { locale: Locale }) {
   const analytics =
     choice === "accepted" && gaId ? <GoogleAnalytics gaId={gaId} /> : null;
 
-  if (choice) {
-    return (
-      <>
-        {analytics}
-        <button
-          type="button"
-          onClick={reopen}
-          aria-label={dict.cookies.settingsAria}
-          title={dict.cookies.settingsAria}
-          className="fixed bottom-4 left-4 z-40 flex h-11 w-11 items-center justify-center rounded-full bg-forest-900/90 text-white shadow-soft transition-colors hover:bg-forest-900"
-        >
-          <span aria-hidden="true" className="text-lg leading-none">
-            🍪
-          </span>
-        </button>
-      </>
-    );
-  }
+  if (choice) return analytics;
 
   return (
     <>
