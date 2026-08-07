@@ -158,6 +158,13 @@ export const dictionaries = {
       contactTitle: "Kontakt",
       legal: "Wszystkie prawa zastrzeżone.",
     },
+    cookies: {
+      title: "Ciasteczka",
+      body: "Używamy niezbędnych ciasteczek do działania strony oraz opcjonalnych ciasteczek Google Analytics, aby lepiej zrozumieć, jak korzystacie z witryny. Skrypt analityczny wczytujemy dopiero po Twojej zgodzie. Wybór możesz zmienić w każdej chwili.",
+      accept: "Akceptuję wszystkie",
+      reject: "Tylko niezbędne",
+      settingsAria: "Ustawienia ciasteczek",
+    },
     seo: {
       keywords: [
         "noclegi Zawóz",
@@ -354,6 +361,13 @@ export const dictionaries = {
       contactTitle: "Contact",
       legal: "All rights reserved.",
     },
+    cookies: {
+      title: "Cookies",
+      body: "We use essential cookies to run the site and optional Google Analytics cookies to understand how you use it. The analytics script is only loaded after you accept. You can change your choice at any time.",
+      accept: "Accept all",
+      reject: "Essential only",
+      settingsAria: "Cookie settings",
+    },
     seo: {
       keywords: [
         "accommodation Zawóz",
@@ -547,6 +561,13 @@ export const dictionaries = {
       quickLinks: "Schnellzugriff",
       contactTitle: "Kontakt",
       legal: "Alle Rechte vorbehalten.",
+    },
+    cookies: {
+      title: "Cookies",
+      body: "Wir verwenden essentielle Cookies für den Betrieb der Website und optionale Google Analytics Cookies, um zu verstehen, wie Sie sie nutzen. Das Analyse-Skript wird erst nach Ihrer Zustimmung geladen. Sie können Ihre Auswahl jederzeit ändern.",
+      accept: "Alle akzeptieren",
+      reject: "Nur essentielle",
+      settingsAria: "Cookie-Einstellungen",
     },
     seo: {
       keywords: [

@@ -37,6 +37,10 @@ jobs:
           # like "/noclegi-lorenc" if you ever switch back to project pages.
           # Used by both next.config.ts (basePath) and lib/asset.ts.
           NEXT_PUBLIC_BASE_PATH: ${{ vars.NEXT_PUBLIC_BASE_PATH }}
+          # Google Analytics 4 measurement ID (looks like "G-XXXXXXXXXX").
+          # Set as repo variable NEXT_PUBLIC_GA_ID. When empty, the cookie
+          # banner still renders but no analytics script is ever loaded.
+          NEXT_PUBLIC_GA_ID: ${{ vars.NEXT_PUBLIC_GA_ID }}
         run: npm run build
 
       - name: Upload artifact

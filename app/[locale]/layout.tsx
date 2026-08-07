@@ -3,6 +3,7 @@ import { site, isLocale, type Locale } from "@/lib/site";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import StructuredData from "@/components/StructuredData";
+import CookieConsent from "@/components/CookieConsent";
 
 export function generateStaticParams() {
   return site.locales.map((locale) => ({ locale }));
@@ -33,6 +34,7 @@ export default async function LocaleLayout({
       <Navigation locale={safeLocale} />
       <main className="min-h-screen">{children}</main>
       <Footer locale={safeLocale} />
+      <CookieConsent locale={safeLocale} />
     </>
   );
 }
