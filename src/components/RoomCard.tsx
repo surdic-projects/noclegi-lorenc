@@ -33,6 +33,7 @@ export default function RoomCard({ room, locale, index = 0 }: Props) {
         <Image
           src={room.image}
           alt={room.name[locale]}
+          title={room.name[locale]}
           fill
           sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
           className="object-cover transition-transform duration-700 group-hover:scale-105"

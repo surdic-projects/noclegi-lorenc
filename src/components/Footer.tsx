@@ -58,13 +58,20 @@ export default function Footer({ locale }: Props) {
             <ul className="mt-4 space-y-3 text-forest-100/80">
               <li className="flex items-start gap-2.5">
                 <MapPin size={16} className="mt-0.5 shrink-0" />
-                <span>
-                  {site.address.street}
-                  <br />
-                  {site.address.postal} {site.address.city}
-                  <br />
-                  {site.address.region}, {site.address.country}
-                </span>
+                <div>
+                  <a
+                    href={site.googleMapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="transition-colors hover:text-white"
+                  >
+                    {site.address.street}
+                    <br />
+                    {site.address.postal} {site.address.city}
+                    <br />
+                    {site.address.region}, {site.address.country}
+                  </a>
+                </div>
               </li>
               <li className="flex items-center gap-2.5">
                 <Phone size={16} className="shrink-0" />

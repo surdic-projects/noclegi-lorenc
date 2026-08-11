@@ -79,7 +79,7 @@ export function buildMetadata({
   const imageUrl = absoluteUrl(image.src);
 
   return {
-    title,
+    title: { absolute: title },
     description,
     keywords: kw,
     alternates: {

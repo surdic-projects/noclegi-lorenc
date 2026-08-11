@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   applicationName: site.shortName,
   title: {
-    default: "Noclegi Jolanta i Adam Lorenc — Zawóz, Bieszczady",
+    default: "Noclegi Lorenc — Zawóz nad Soliną, Bieszczady",
     template: `%s · ${site.shortName}`,
   },
   authors: [{ name: site.name, url: site.url }],

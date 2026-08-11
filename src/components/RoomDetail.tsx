@@ -33,6 +33,7 @@ export default function RoomDetail({
           <Image
             src={room.gallery[0]}
             alt={room.name[locale]}
+            title={room.name[locale]}
             fill
             sizes="(min-width: 1024px) 50vw, 100vw"
             className="object-cover"
@@ -48,6 +49,7 @@ export default function RoomDetail({
               <Image
                 src={src}
                 alt={`${room.name[locale]} ${i + 2}`}
+                title={`${room.name[locale]} — ${i + 2}`}
                 fill
                 sizes="(min-width: 1024px) 25vw, 50vw"
                 className="object-cover"

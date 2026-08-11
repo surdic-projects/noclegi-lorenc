@@ -17,7 +17,8 @@ export default function Hero({ locale }: Props) {
     <section className="relative h-[100svh] min-h-[640px] w-full overflow-hidden bg-charcoal-900">
       <Image
         src={asset("/photos/house/DJI_0391.JPG")}
-        alt="Noclegi Lorenc — dom w Zawozie z lotu ptaka"
+        alt="Noclegi Lorenc — dom w Zawozie nad Jeziorem Solińskim z lotu ptaka"
+        title="Noclegi Lorenc — Zawóz nad Jeziorem Solińskim"
         fill
         priority
         sizes="100vw"

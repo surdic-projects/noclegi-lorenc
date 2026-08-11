@@ -77,6 +77,7 @@ export default function GalleryGrid({
             <Image
               src={item.src}
               alt={item.alt[locale]}
+              title={item.alt[locale]}
               fill
               sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
               className="object-cover transition-transform duration-500 group-hover:scale-105"
@@ -112,6 +113,7 @@ export default function GalleryGrid({
               <Image
                 src={items[openIndex].src}
                 alt={items[openIndex].alt[locale]}
+                title={items[openIndex].alt[locale]}
                 fill
                 sizes="90vw"
                 className="object-contain"

@@ -137,7 +137,7 @@ export default function StructuredData({ locale }: { locale?: Locale } = {}) {
       latitude: site.geo.lat,
       longitude: site.geo.lng,
     },
-    hasMap: `https://www.google.com/maps?q=${site.geo.lat},${site.geo.lng}`,
+    hasMap: site.googleMapsUrl,
     areaServed: [
       { "@type": "Place", name: "Zawóz" },
       { "@type": "Place", name: "Solina" },
@@ -194,9 +194,7 @@ export default function StructuredData({ locale }: { locale?: Locale } = {}) {
       worstRating: 1,
     },
     review: reviewGraph,
-    sameAs: [
-      `https://www.google.com/maps?q=${site.geo.lat},${site.geo.lng}`,
-    ],
+    sameAs: [site.googleMapsUrl],
   };
 
   const organization = {

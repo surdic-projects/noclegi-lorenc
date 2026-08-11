@@ -20,6 +20,7 @@ export const site = {
     lat: 49.333969,
     lng: 22.441156,
   },
+  googleMapsUrl: "https://maps.app.goo.gl/njYfm73cijppzQhv8",
   defaultLocale: "pl" as const,
   locales: ["pl", "en", "de"] as const,
 };

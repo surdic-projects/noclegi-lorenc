@@ -198,13 +198,18 @@ export default async function ContactPage({
                     <div className="text-xs uppercase tracking-wider text-sand-300">
                       {dict.contact.addressLine}
                     </div>
-                    <p className="font-medium text-white">
+                    <a
+                      href={site.googleMapsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-medium text-white hover:text-sand-200"
+                    >
                       {site.address.street}
                       <br />
                       {site.address.postal} {site.address.city}
                       <br />
                       {site.address.region}, {site.address.country}
-                    </p>
+                    </a>
                   </div>
                 </li>
               </ul>
