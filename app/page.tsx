@@ -1,24 +1,11 @@
-"use client";
-
-import { useEffect } from "react";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { site } from "@/lib/site";
 
-// Client-side redirect so this works both under the standalone server
-// runtime AND under the static export used for GitHub Pages hosting
-// (where `redirect()` from next/navigation needs a running server).
-// Using the Next router + <Link> so basePath is applied automatically.
-export default function RootPage() {
-  const router = useRouter();
-  const target = `/${site.defaultLocale}`;
-  useEffect(() => {
-    router.replace(target);
-  }, [router, target]);
+// GitHub Pages has no server, so `/` can't send an HTTP 3xx to `/pl/`.
+// A 0-delay meta refresh is the W3C-standard way to redirect from static
+// HTML — the browser follows it before painting, so there's no flash.
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+const target = `${basePath}/${site.defaultLocale}/`;
 
-  return (
-    <p style={{ padding: "2rem", fontFamily: "system-ui, sans-serif" }}>
-      <Link href={target}>Kontynuuj →</Link>
-    </p>
-  );
+export default function RootPage() {
+  return <meta httpEquiv="refresh" content={`0; url=${target}`} />;
 }
