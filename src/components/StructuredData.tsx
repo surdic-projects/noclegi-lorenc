@@ -189,7 +189,7 @@ export default function StructuredData({ locale }: { locale?: Locale } = {}) {
     aggregateRating: {
       "@type": "AggregateRating",
       ratingValue: "4.9",
-      reviewCount: "80",
+      reviewCount: "87",
       bestRating: 5,
       worstRating: 1,
     },

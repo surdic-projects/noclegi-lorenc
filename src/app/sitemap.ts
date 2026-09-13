@@ -64,7 +64,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     return `${site.url}${rel.startsWith("/") ? "" : "/"}${rel}`;
   };
 
-  return site.locales.flatMap((locale) =>
+  const localized = site.locales.flatMap((locale) =>
     pages.map((page) => {
       const suffix = page.path ? `/${page.path}` : "";
       return {
@@ -83,4 +83,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       };
     })
   );
+
+  const lody: MetadataRoute.Sitemap[number] = {
+    url: `${site.url}/lody`,
+    lastModified: now,
+    changeFrequency: "yearly",
+    priority: 0.6,
+  };
+
+  return [...localized, lody];
 }

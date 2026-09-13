@@ -100,6 +100,12 @@ export default function Footer({ locale }: Props) {
             © {new Date().getFullYear()} {site.name}. {dict.footer.legal}
           </p>
           <div className="flex items-center gap-5">
+            <Link
+              href="/lody/"
+              className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
+            >
+              <span aria-hidden>🍦</span> Lody tajskie Zawóz
+            </Link>
             <CookieSettingsButton
               label={dict.cookies.settingsLabel}
               className="hover:text-white transition-colors"

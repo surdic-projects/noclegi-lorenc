@@ -6,7 +6,7 @@
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "dev"],
       "port": 3000,
-      "cwd": "D:/Business/UG/Software/noclegi-lorenc"
+      "cwd": "/Users/filip/Documents/Development/noclegi-lorenc"
     }
   ]
 }
