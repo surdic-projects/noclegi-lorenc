@@ -14,15 +14,18 @@ export default function CookieConsent({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);
   const gaId = process.env.NEXT_PUBLIC_GA_ID;
 
+  // Server-rendered so it paints with the page instead of becoming a late LCP
+  // element. For visitors who already chose, the inline script below hides it
+  // before the first paint; the effect then removes it.
   const [choice, setChoice] = useState<Choice | null>(null);
-  const [ready, setReady] = useState(false);
+  const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
     const stored = window.localStorage.getItem(STORAGE_KEY);
     if (stored === "accepted" || stored === "rejected") {
       setChoice(stored);
     }
-    setReady(true);
+    setHydrated(true);
 
     const reopen = () => setChoice(null);
     window.addEventListener(OPEN_EVENT, reopen);
@@ -39,8 +42,6 @@ export default function CookieConsent({ locale }: { locale: Locale }) {
     setChoice("rejected");
   }
 
-  if (!ready) return null;
-
   // GA is only mounted when the visitor has explicitly accepted — nothing is
   // ever requested from Google beforehand.
   const analytics =
@@ -52,6 +53,9 @@ export default function CookieConsent({ locale }: { locale: Locale }) {
     <>
       {analytics}
       <div
+        id="cookie-consent"
+        // The inline script may set `hidden` before hydration.
+        suppressHydrationWarning
         role="dialog"
         aria-modal="false"
         aria-labelledby="cookie-consent-title"
@@ -94,6 +98,18 @@ export default function CookieConsent({ locale }: { locale: Locale }) {
           </div>
         </div>
       </div>
+      {/* Without JavaScript no analytics can load, so there is nothing to consent to. */}
+      <noscript>
+        <style>{"#cookie-consent{display:none}"}</style>
+      </noscript>
+      {/* Only in the server HTML: once hydrated, reopening via "Cookie settings" must show the banner. */}
+      {!hydrated && (
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(localStorage.getItem(${JSON.stringify(STORAGE_KEY)}))document.getElementById("cookie-consent").hidden=true}catch(e){}`,
+          }}
+        />
+      )}
     </>
   );
 }
