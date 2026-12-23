@@ -91,7 +91,7 @@ export default function CookieConsent({ locale }: { locale: Locale }) {
             <button
               type="button"
               onClick={accept}
-              className="rounded-full bg-sand-500 px-4 py-2 text-[13px] font-semibold text-white transition-colors hover:bg-sand-600"
+              className="rounded-full bg-sand-700 px-4 py-2 text-[13px] font-semibold text-white transition-colors hover:bg-sand-800"
             >
               {dict.cookies.accept}
             </button>

@@ -3,6 +3,8 @@ import { Check } from "lucide-react";
 import { isLocale, type Locale } from "@/lib/site";
 import { getDictionary } from "@/lib/i18n";
 import { buildMetadata } from "@/lib/seo";
+import { pageGraph } from "@/lib/json-ld";
+import JsonLd from "@/components/JsonLd";
 import { pricingTiers } from "@/lib/data";
 import SectionHeading from "@/components/SectionHeading";
 import PricingCard from "@/components/PricingCard";
@@ -15,13 +17,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const safe: Locale = isLocale(locale) ? locale : "pl";
-  const dict = getDictionary(safe);
-  return buildMetadata({
-    locale: safe,
-    page: "pricing",
-    title: dict.seo.pricingTitle,
-    description: dict.seo.pricingDescription,
-  });
+  return buildMetadata({ locale: safe, page: "pricing" });
 }
 
 export default async function PricingPage({
@@ -35,9 +31,11 @@ export default async function PricingPage({
 
   return (
     <>
+      <JsonLd graph={pageGraph(safe, "pricing")} />
       <section className="bg-sand-100 pt-36 pb-16 sm:pt-44 sm:pb-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
+            as="h1"
             eyebrow={dict.nav.pricing}
             title={dict.pricing.title}
             subtitle={dict.pricing.lead}
@@ -58,12 +56,12 @@ export default async function PricingPage({
       <section className="bg-sand-100 py-20 sm:py-24">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <div className="rounded-3xl bg-white p-8 sm:p-10 shadow-soft">
-            <h3
+            <h2
               className="font-display text-[1.65rem] font-medium text-charcoal-900 leading-tight"
               style={{ letterSpacing: "-0.02em" }}
             >
               {dict.pricing.perksTitle}
-            </h3>
+            </h2>
             <ul className="mt-6 space-y-3">
               {dict.pricing.perks.map((p) => (
                 <li

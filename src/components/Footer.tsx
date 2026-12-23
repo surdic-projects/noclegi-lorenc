@@ -22,21 +22,21 @@ export default function Footer({ locale }: Props) {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid gap-12 lg:grid-cols-4">
           <div className="lg:col-span-2">
-            <h3
+            <p
               className="font-display text-[1.75rem] font-medium text-white leading-tight"
               style={{ letterSpacing: "-0.02em" }}
             >
-              Noclegi Jolanta i Adam Lorenc
-            </h3>
+              {site.name}
+            </p>
             <p className="mt-3 max-w-md text-[14.5px] text-forest-100/80 leading-[1.65]">
               {dict.footer.tagline}
             </p>
           </div>
 
           <div>
-            <h4 className="text-[12px] font-semibold uppercase tracking-[0.22em] text-white">
+            <h2 className="text-[12px] font-semibold uppercase tracking-[0.22em] text-white">
               {dict.footer.quickLinks}
-            </h4>
+            </h2>
             <ul className="mt-4 space-y-2.5">
               {links.map((l) => (
                 <li key={l.href}>
@@ -52,9 +52,9 @@ export default function Footer({ locale }: Props) {
           </div>
 
           <div>
-            <h4 className="text-[12px] font-semibold uppercase tracking-[0.22em] text-white">
+            <h2 className="text-[12px] font-semibold uppercase tracking-[0.22em] text-white">
               {dict.footer.contactTitle}
-            </h4>
+            </h2>
             <ul className="mt-4 space-y-3 text-forest-100/80">
               <li className="flex items-start gap-2.5">
                 <MapPin size={16} className="mt-0.5 shrink-0" />

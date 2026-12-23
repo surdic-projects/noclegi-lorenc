@@ -1,8 +1,5 @@
-"use client";
-
 import Link from "next/link";
 import Image from "next/image";
-import { motion } from "framer-motion";
 import { Phone, ArrowRight } from "lucide-react";
 import { site, type Locale } from "@/lib/site";
 import { getDictionary, localePath } from "@/lib/i18n";
@@ -14,13 +11,16 @@ export default function Hero({ locale }: Props) {
   const dict = getDictionary(locale);
 
   return (
-    <section className="relative h-[100svh] min-h-[640px] w-full overflow-hidden bg-charcoal-900">
+    // A little shorter than the screen on purpose: Chrome treats an image that fills
+    // the whole viewport as a background and skips it for LCP, which then falls on
+    // whatever text paints last.
+    <section className="relative h-[calc(100svh-3rem)] min-h-[640px] w-full overflow-hidden bg-charcoal-900">
       <Image
         src={asset("/photos/house/DJI_0391.JPG")}
         alt="Noclegi Lorenc — dom w Zawozie nad Jeziorem Solińskim z lotu ptaka"
-        title="Noclegi Lorenc — Zawóz nad Jeziorem Solińskim"
         fill
         priority
+        fetchPriority="high"
         sizes="100vw"
         className="object-cover"
       />
@@ -48,12 +48,8 @@ export default function Hero({ locale }: Props) {
       />
 
       <div className="relative z-10 mx-auto flex h-full max-w-7xl flex-col justify-end px-4 sm:px-6 lg:px-8 pb-20 sm:pb-28">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="max-w-3xl"
-        >
+        {/* Rises without fading: the copy is in the server HTML and paints with it. */}
+        <div className="max-w-3xl motion-safe:animate-rise">
           <span className="inline-flex w-fit items-center gap-2 rounded-full bg-white/15 px-3.5 py-1.5 text-[11px] sm:text-[12px] font-medium uppercase tracking-[0.22em] text-white/95 backdrop-blur ring-1 ring-white/15">
             {dict.home.heroEyebrow}
           </span>
@@ -72,35 +68,29 @@ export default function Hero({ locale }: Props) {
           <div className="mt-8 flex flex-col sm:flex-row gap-3">
             <Link
               href={localePath(locale, "contact")}
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-sand-500 px-7 py-3.5 text-[14.5px] font-semibold tracking-[0.005em] text-white shadow-card transition-all hover:bg-sand-600 hover:shadow-soft hover:-translate-y-0.5"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-sand-700 px-7 py-3.5 text-[14.5px] font-semibold tracking-[0.005em] text-white shadow-card transition-all hover:bg-sand-800 hover:shadow-soft hover:-translate-y-0.5"
             >
               {dict.common.bookNow}
               <ArrowRight size={17} />
             </Link>
-            <Link
+            <a
               href={`tel:${site.phoneRaw}`}
               className="inline-flex items-center justify-center gap-2 rounded-full bg-white/95 px-7 py-3.5 text-[14.5px] font-semibold tracking-[0.005em] text-forest-900 shadow-soft transition-all hover:bg-white hover:-translate-y-0.5"
             >
               <Phone size={16} />
               {dict.common.callUs}
-            </Link>
+            </a>
           </div>
 
-          <div className="mt-10 hidden sm:flex flex-wrap items-center gap-x-6 gap-y-2 text-[13px] tracking-wide text-white/85">
-            <div className="flex items-center gap-2">
-              <span className="h-1.5 w-1.5 rounded-full bg-sand-300" />
-              4 pokoje · 2 apartamenty
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="h-1.5 w-1.5 rounded-full bg-sand-300" />
-              5 min do jeziora
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="h-1.5 w-1.5 rounded-full bg-sand-300" />
-              Bieszczady
-            </div>
-          </div>
-        </motion.div>
+          <ul className="mt-10 hidden sm:flex flex-wrap items-center gap-x-6 gap-y-2 text-[13px] tracking-wide text-white/85">
+            {dict.home.heroFacts.map((fact) => (
+              <li key={fact} className="flex items-center gap-2">
+                <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-sand-300" />
+                {fact}
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );

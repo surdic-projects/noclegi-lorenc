@@ -24,6 +24,11 @@ export const dictionaries = {
       seeAll: "Zobacz wszystkie",
       readMore: "Czytaj dalej",
       backHome: "Wróć do strony głównej",
+      skipToContent: "Przejdź do treści",
+      menu: "Menu",
+      close: "Zamknij",
+      photo: "zdjęcie",
+      language: "Język",
       room: "Pokój",
       apartment: "Apartament",
     },
@@ -47,6 +52,8 @@ export const dictionaries = {
       heroEyebrow: "Zawóz · Bieszczady · Jezioro Solińskie",
       heroTitle: "Twoje miejsce nad Soliną",
       heroSubtitle: "Komfortowe pokoje i apartamenty nad Jeziorem Solińskim.",
+      heroFacts: ["4 pokoje · 2 apartamenty", "5 min do jeziora", "Bieszczady"],
+      ratingLabel: "{value} / 5 · {count} opinii gości",
       whyTitle: "Dlaczego warto do nas przyjechać",
       whySubtitle:
         "Ciche, spokojne miejsce, dobra baza wypadowa oraz mili i pomocni właściciele.",
@@ -151,6 +158,8 @@ export const dictionaries = {
       emailLine: "E-mail",
       addressLine: "Adres",
       mapTitle: "Jak do nas trafić",
+      directions: "Wyznacz trasę",
+      openMap: "Otwórz w Mapach Google",
     },
     footer: {
       tagline: "Komfortowe noclegi w Zawozie nad Jeziorem Solińskim.",
@@ -186,24 +195,24 @@ export const dictionaries = {
       ],
       ogLocale: "pl_PL",
       siteTagline: "Komfortowe pokoje i apartamenty nad Jeziorem Solińskim",
-      homeTitle: "Noclegi Zawóz nad Soliną | Noclegi Lorenc",
+      homeTitle: "pokoje i apartamenty w Zawozie nad Soliną",
       homeDescription:
-        "Noclegi w Zawozie u Joli i Adama Lorenc — pokoje i apartamenty 10 min od Jeziora Solińskiego. Prywatne łazienki, parking, ogród z grillem.",
-      accommodationTitle: "Pokoje i apartamenty w Zawozie | Noclegi Lorenc",
+        "Noclegi w Zawozie nad Soliną: 4 pokoje z prywatnymi łazienkami i 2 apartamenty rodzinne. Parking, ogród z grillem, Wi-Fi. Od {price} PLN za osobę.",
+      accommodationTitle: "Pokoje i apartamenty w Zawozie nad Soliną",
       accommodationDescription:
-        "Cztery pokoje 2- i 3-osobowe oraz dwa apartamenty rodzinne z aneksem kuchennym, klimatyzacją i balkonem — spokojny wypoczynek w Bieszczadach.",
-      galleryTitle: "Galeria zdjęć — Noclegi Lorenc, Zawóz",
+        "Pokoje 2- i 3-osobowe z prywatną łazienką oraz 2 apartamenty rodzinne z aneksem kuchennym, klimatyzacją i balkonem. Pokoje od {price}, apartamenty od {aptPrice} PLN.",
+      galleryTitle: "Zdjęcia pokoi i apartamentów w Zawozie",
       galleryDescription:
-        "Nasze pokoje, apartamenty, wspólny aneks kuchenny, ogród oraz Jezioro Solińskie i bieszczadzkie krajobrazy w jednym miejscu.",
-      attractionsTitle: "Atrakcje w okolicy Soliny i Bieszczad",
+        "Zobacz pokoje, apartamenty, wspólny aneks kuchenny i ogród, zanim zarezerwujesz. Do tego dom w Zawozie i Jezioro Solińskie z lotu ptaka.",
+      attractionsTitle: "Atrakcje nad Soliną i w okolicy Zawozu",
       attractionsDescription:
-        "Jezioro Solińskie, zapora w Solinie z koleją gondolową, szlaki bieszczadzkie, punkty widokowe i lokalne karczmy w zasięgu ręki.",
-      pricingTitle: "Cennik pokoi i apartamentów | Noclegi Lorenc",
+        "Co robić nad Soliną: plaże i sporty wodne, zapora z koleją gondolową, szlaki i punkty widokowe w Bieszczadach, wędkowanie i jazda konna w pobliżu.",
+      pricingTitle: "Cennik noclegów w Zawozie – od {price} PLN",
       pricingDescription:
-        "Pokoje od 80 PLN i apartamenty od 125 PLN za osobę za noc. W cenie Wi-Fi, parking oraz ogród z grillem. Zapraszamy do rezerwacji.",
-      contactTitle: "Kontakt i rezerwacja | Noclegi Lorenc",
+        "Pokoje od {price} PLN, apartamenty od {aptPrice} PLN za osobę za noc. W cenie pościel, Wi-Fi, parking i ogród z grillem. Płatność wyłącznie gotówką.",
+      contactTitle: "Kontakt i rezerwacja",
       contactDescription:
-        "Zarezerwuj pobyt telefonicznie, przez WhatsApp lub e-mail. Zawóz 78, 38-610 Solina — pomożemy zaplanować Twój urlop nad Soliną.",
+        "Zarezerwuj nocleg w Zawozie: zadzwoń lub napisz na WhatsApp {phone} albo wyślij e-mail. Zawóz 78, Bieszczady. Zameldowanie od 14:00.",
     },
   },
   en: {
@@ -229,6 +238,11 @@ export const dictionaries = {
       seeAll: "See all",
       readMore: "Read more",
       backHome: "Back to home",
+      skipToContent: "Skip to content",
+      menu: "Menu",
+      close: "Close",
+      photo: "photo",
+      language: "Language",
       room: "Room",
       apartment: "Apartment",
     },
@@ -252,6 +266,8 @@ export const dictionaries = {
       heroEyebrow: "Zawóz · Bieszczady · Lake Solina",
       heroTitle: "Your place by Lake Solina",
       heroSubtitle: "Comfortable rooms and apartments by Lake Solina.",
+      heroFacts: ["4 rooms · 2 apartments", "5 min to the lake", "Bieszczady"],
+      ratingLabel: "{value} / 5 · {count} guest reviews",
       whyTitle: "Why visit us",
       whySubtitle:
         "A quiet, peaceful spot, a great base for exploring the area, and friendly, helpful hosts.",
@@ -355,6 +371,8 @@ export const dictionaries = {
       emailLine: "Email",
       addressLine: "Address",
       mapTitle: "How to find us",
+      directions: "Get directions",
+      openMap: "Open in Google Maps",
     },
     footer: {
       tagline: "Family-run accommodation in Zawóz by Lake Solina.",
@@ -387,24 +405,24 @@ export const dictionaries = {
       ],
       ogLocale: "en_US",
       siteTagline: "Comfortable rooms and apartments by Lake Solina",
-      homeTitle: "Lake Solina Accommodation | Noclegi Lorenc",
+      homeTitle: "Rooms & Apartments by Lake Solina",
       homeDescription:
-        "Family-run guesthouse in Zawóz — comfortable rooms and apartments a 10-min walk from Lake Solina. Private bathrooms, garden with BBQ, quiet setting.",
-      accommodationTitle: "Rooms & Apartments in Zawóz | Noclegi Lorenc",
+        "Family-run guesthouse in Zawóz by Lake Solina: 4 rooms with private bathrooms and 2 family apartments. Parking, garden with BBQ, Wi-Fi. From {price} PLN per person.",
+      accommodationTitle: "Rooms & Apartments in Zawóz, Lake Solina",
       accommodationDescription:
-        "Four rooms for 2–3 guests with private bathrooms and two family apartments with kitchenette, AC and balcony — a quiet stay in Bieszczady.",
-      galleryTitle: "Photo Gallery — Noclegi Lorenc, Zawóz",
+        "Rooms for 2–3 guests with a private bathroom, and 2 family apartments with kitchenette, air conditioning and balcony. Rooms from {price}, apartments from {aptPrice} PLN.",
+      galleryTitle: "Photos of Our Rooms, Apartments & House",
       galleryDescription:
-        "Our rooms, apartments, shared kitchenette, garden and surroundings — Lake Solina and the Bieszczady landscape.",
-      attractionsTitle: "Things to Do in Bieszczady & Solina",
+        "See the rooms, apartments, shared kitchenette and garden before you book, plus aerial photos of the house in Zawóz and Lake Solina.",
+      attractionsTitle: "Things to Do around Lake Solina",
       attractionsDescription:
-        "Lake Solina, the Solina dam gondola, Bieszczady hiking trails, scenic viewpoints and traditional inns — all within easy reach.",
-      pricingTitle: "Prices — Noclegi Lorenc, Zawóz",
+        "What to do by Lake Solina: beaches and water sports, the Solina dam and gondola lift, Bieszczady trails and viewpoints, fishing and horse riding nearby.",
+      pricingTitle: "Prices: Rooms from {price} PLN per Person",
       pricingDescription:
-        "Rooms from 80 PLN and apartments from 125 PLN per person per night. Wi-Fi, parking and garden with BBQ included. Contact us for a quote.",
-      contactTitle: "Contact & Booking | Noclegi Lorenc",
+        "Rooms from {price} PLN and apartments from {aptPrice} PLN per person per night. Bed linen, Wi-Fi, parking and the garden with BBQ included. Cash payment only.",
+      contactTitle: "Contact & Booking",
       contactDescription:
-        "Book by phone, WhatsApp or email. Zawóz 78, 38-610 Solina, Poland — we'll help you plan your stay by Lake Solina.",
+        "Book your stay in Zawóz by phone or WhatsApp on {phone}, or by email. Zawóz 78, Bieszczady, Poland. Check-in from 2:00 PM, check-out until 10:00 AM.",
     },
   },
   de: {
@@ -430,6 +448,11 @@ export const dictionaries = {
       seeAll: "Alle ansehen",
       readMore: "Weiterlesen",
       backHome: "Zur Startseite",
+      skipToContent: "Zum Inhalt springen",
+      menu: "Menü",
+      close: "Schließen",
+      photo: "Foto",
+      language: "Sprache",
       room: "Zimmer",
       apartment: "Apartment",
     },
@@ -453,6 +476,8 @@ export const dictionaries = {
       heroEyebrow: "Zawóz · Bieszczady · Solina-See",
       heroTitle: "Ihr Platz am Solina-See",
       heroSubtitle: "Komfortable Zimmer und Apartments am Solina-See.",
+      heroFacts: ["4 Zimmer · 2 Apartments", "5 Min. zum See", "Bieszczady"],
+      ratingLabel: "{value} / 5 · {count} Gästebewertungen",
       whyTitle: "Warum uns besuchen",
       whySubtitle:
         "Ein ruhiger, friedlicher Ort, ein idealer Ausgangspunkt für Ausflüge und freundliche, hilfsbereite Gastgeber.",
@@ -557,6 +582,8 @@ export const dictionaries = {
       emailLine: "E-Mail",
       addressLine: "Adresse",
       mapTitle: "So finden Sie uns",
+      directions: "Route planen",
+      openMap: "In Google Maps öffnen",
     },
     footer: {
       tagline: "Familiengeführte Unterkunft in Zawóz am Solina-See.",
@@ -589,24 +616,24 @@ export const dictionaries = {
       ],
       ogLocale: "de_DE",
       siteTagline: "Komfortable Zimmer und Apartments am Solina-See",
-      homeTitle: "Unterkunft am Solina-See | Noclegi Lorenc",
+      homeTitle: "Zimmer & Apartments am Solina-See",
       homeDescription:
-        "Familiengeführte Pension in Zawóz — komfortable Zimmer und Apartments, 10 Minuten zu Fuß zum Solina-See. Eigene Bäder, Garten mit Grill, ruhige Lage.",
-      accommodationTitle: "Zimmer & Apartments in Zawóz | Noclegi Lorenc",
+        "Familiengeführte Pension in Zawóz am Solina-See: 4 Zimmer mit eigenem Bad und 2 Familienapartments. Parkplatz, Garten mit Grill, WLAN. Ab {price} PLN pro Person.",
+      accommodationTitle: "Zimmer & Apartments in Zawóz am Solina-See",
       accommodationDescription:
-        "Vier Zimmer für 2–3 Gäste mit eigenem Bad und zwei Familienapartments mit Küchenzeile, Klimaanlage und Balkon — Ruhe in den Bieszczady.",
-      galleryTitle: "Galerie — Noclegi Lorenc, Zawóz",
+        "Zimmer für 2–3 Gäste mit eigenem Bad und 2 Familienapartments mit Küchenzeile, Klimaanlage und Balkon. Zimmer ab {price}, Apartments ab {aptPrice} PLN.",
+      galleryTitle: "Fotos der Zimmer, Apartments und des Hauses",
       galleryDescription:
-        "Unsere Zimmer, Apartments, Gemeinschaftsküche, den Garten und die Umgebung — Solina-See und die Bieszczady-Landschaft.",
-      attractionsTitle: "Ausflüge in Bieszczady & Solina",
+        "Sehen Sie Zimmer, Apartments, Gemeinschaftsküche und Garten vor der Buchung, dazu Luftaufnahmen des Hauses in Zawóz und des Solina-Sees.",
+      attractionsTitle: "Ausflugsziele am Solina-See",
       attractionsDescription:
-        "Solina-See, Solina-Staudamm mit Gondelbahn, Bieszczady-Wanderwege, Aussichtspunkte und Wirtshäuser — alles ganz in der Nähe.",
-      pricingTitle: "Preise — Noclegi Lorenc, Zawóz",
+        "Was tun am Solina-See: Strände und Wassersport, Staudamm mit Gondelbahn, Wanderwege und Aussichtspunkte in den Bieszczady, Angeln und Reiten in der Nähe.",
+      pricingTitle: "Preise: Zimmer ab {price} PLN pro Person",
       pricingDescription:
-        "Zimmer ab 80 PLN und Apartments ab 125 PLN pro Person pro Nacht. WLAN, Parkplatz und Garten mit Grill inklusive. Angebot anfragen.",
-      contactTitle: "Kontakt & Buchung | Noclegi Lorenc",
+        "Zimmer ab {price} PLN, Apartments ab {aptPrice} PLN pro Person und Nacht. Bettwäsche, WLAN, Parkplatz und Garten mit Grill inklusive. Nur Barzahlung.",
+      contactTitle: "Kontakt & Buchung",
       contactDescription:
-        "Buchen Sie telefonisch, per WhatsApp oder E-Mail. Zawóz 78, 38-610 Solina, Polen — wir helfen Ihnen bei der Planung Ihres Aufenthalts.",
+        "Buchen Sie Ihren Aufenthalt in Zawóz telefonisch oder per WhatsApp unter {phone} oder per E-Mail. Zawóz 78, Bieszczady, Polen. Check-in ab 14:00 Uhr.",
     },
   },
 } as const;
@@ -617,7 +644,10 @@ export function getDictionary(locale: Locale): Dictionary {
   return dictionaries[locale];
 }
 
+// Trailing slash on every URL: the static export writes /pl/pricing/index.html,
+// and GitHub Pages 301-redirects /pl/pricing to /pl/pricing/. Links, canonicals,
+// hreflang and the sitemap must all name the final URL.
 export function localePath(locale: Locale, path: string = ""): string {
-  const clean = path.replace(/^\/+/, "");
-  return clean ? `/${locale}/${clean}` : `/${locale}`;
+  const clean = path.replace(/^\/+|\/+$/g, "");
+  return clean ? `/${locale}/${clean}/` : `/${locale}/`;
 }

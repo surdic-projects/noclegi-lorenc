@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { site, type Locale } from "./site";
 import { getDictionary, localePath } from "./i18n";
+import { rooms } from "./data";
 import { asset } from "./asset";
+import { imageVariant, ogImage } from "./images";
 
 export type PageKey =
   | "home"
@@ -11,14 +13,29 @@ export type PageKey =
   | "pricing"
   | "contact";
 
-const pageToPath: Record<PageKey, string> = {
-  home: "",
-  accommodation: "accommodation",
-  gallery: "gallery",
-  attractions: "attractions",
-  pricing: "pricing",
-  contact: "contact",
+type PageEntry = {
+  key: PageKey;
+  path: string;
+  priority: number;
+  /** When the page's content last changed (feeds the sitemap's lastmod). */
+  updated: string;
+  /** The page's photo: link previews (og:image) and its structured data. */
+  image: string;
 };
+
+// The one list of localized pages: metadata, sitemap, breadcrumbs and llms.txt read it.
+export const PAGES: readonly PageEntry[] = [
+  { key: "home", path: "", priority: 1, updated: "2026-12-22", image: "/photos/house/DJI_0391.JPG" },
+  { key: "accommodation", path: "accommodation", priority: 0.9, updated: "2026-12-22", image: rooms[0].image },
+  { key: "pricing", path: "pricing", priority: 0.9, updated: "2026-12-22", image: "/photos/house/DJI_0391.JPG" },
+  { key: "contact", path: "contact", priority: 0.8, updated: "2026-12-22", image: "/photos/house/DJI_0368.JPG" },
+  { key: "gallery", path: "gallery", priority: 0.7, updated: "2026-12-22", image: "/photos/house/DJI_0357.JPG" },
+  { key: "attractions", path: "attractions", priority: 0.6, updated: "2026-12-22", image: "/photos/house/DJI_0357.JPG" },
+];
+
+export function pageEntry(page: PageKey): PageEntry {
+  return PAGES.find((p) => p.key === page)!;
+}
 
 const ogLocaleMap: Record<Locale, string> = {
   pl: "pl_PL",
@@ -26,67 +43,74 @@ const ogLocaleMap: Record<Locale, string> = {
   de: "de_DE",
 };
 
-function absoluteUrl(path: string): string {
+export function absoluteUrl(path: string): string {
   if (/^https?:\/\//.test(path)) return path;
   const withPrefix = asset(path);
   return `${site.url}${withPrefix.startsWith("/") ? "" : "/"}${withPrefix}`;
 }
 
-export type SeoImage = {
-  src: string;
-  alt: string;
-  width?: number;
-  height?: number;
-};
+/** Absolute URL of a photo's largest WebP variant, for the sitemap and structured data. */
+export function photoUrl(src: string): string {
+  return absoluteUrl(imageVariant(src, 1920));
+}
 
-const defaultImage: SeoImage = {
-  src: "/photos/house/DJI_0391.JPG",
-  alt: "Noclegi Lorenc — dom w Zawozie nad Jeziorem Solińskim",
-  width: 1600,
-  height: 1067,
-};
+export function pageUrl(locale: Locale, page: PageKey): string {
+  return `${site.url}${localePath(locale, pageEntry(page).path)}`;
+}
 
-export function buildMetadata({
-  locale,
-  page,
-  title,
-  description,
-  image = defaultImage,
-  keywords,
-  robots,
-}: {
-  locale: Locale;
-  page: PageKey;
-  title: string;
-  description: string;
-  image?: SeoImage;
-  keywords?: string[];
-  robots?: Metadata["robots"];
-}): Metadata {
+export const lowestPrice = Math.min(...rooms.map((r) => r.priceFrom));
+export const lowestApartmentPrice = Math.min(
+  ...rooms.filter((r) => r.type === "apartment").map((r) => r.priceFrom),
+);
+
+/** Fills {price}, {aptPrice} and {phone} in SEO copy from the data, so prices never drift. */
+export function fillFacts(text: string): string {
+  return text
+    .replaceAll("{price}", String(lowestPrice))
+    .replaceAll("{aptPrice}", String(lowestApartmentPrice))
+    .replaceAll("{phone}", site.phone);
+}
+
+/**
+ * The page's title and description, as in its <head>. The home page leads with
+ * the business name (`Name – trade and place`); every other page leads with the
+ * query it answers and ends with the name.
+ */
+export function pageSeo(locale: Locale, page: PageKey): { title: string; description: string } {
+  const seo = getDictionary(locale).seo;
+  const query = fillFacts(seo[`${page}Title`]);
+  return {
+    title: page === "home" ? `${site.shortName} – ${query}` : `${query} · ${site.shortName}`,
+    description: fillFacts(seo[`${page}Description`]),
+  };
+}
+
+export function buildMetadata({ locale, page }: { locale: Locale; page: PageKey }): Metadata {
   const dict = getDictionary(locale);
-  const relPath = pageToPath[page];
-  const canonical = `${site.url}${localePath(locale, relPath)}`;
+  const { title, description } = pageSeo(locale, page);
+  const canonical = pageUrl(locale, page);
   const languages: Record<string, string> = Object.fromEntries(
-    site.locales.map((l) => [l, `${site.url}${localePath(l, relPath)}`])
+    site.locales.map((l) => [l, pageUrl(l, page)]),
   );
-  languages["x-default"] = `${site.url}${localePath(site.defaultLocale, relPath)}`;
+  languages["x-default"] = pageUrl(site.defaultLocale, page);
 
-  const kw: string[] = keywords ?? [...dict.seo.keywords];
   const alternateLocales = site.locales
     .filter((l) => l !== locale)
     .map((l) => ogLocaleMap[l]);
 
-  const imageUrl = absoluteUrl(image.src);
+  // A small 1200×630 JPEG: WhatsApp and Facebook skip previews for multi-MB images.
+  const og = ogImage(pageEntry(page).image);
+  const imageUrl = absoluteUrl(og.url);
 
   return {
     title: { absolute: title },
     description,
-    keywords: kw,
+    keywords: [...dict.seo.keywords],
     alternates: {
       canonical,
       languages,
     },
-    robots: robots ?? {
+    robots: {
       index: true,
       follow: true,
       googleBot: {
@@ -108,9 +132,10 @@ export function buildMetadata({
       images: [
         {
           url: imageUrl,
-          width: image.width ?? 1200,
-          height: image.height ?? 630,
-          alt: image.alt,
+          width: og.width,
+          height: og.height,
+          alt: title,
+          type: "image/jpeg",
         },
       ],
     },

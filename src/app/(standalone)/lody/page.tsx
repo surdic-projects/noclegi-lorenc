@@ -88,7 +88,7 @@ export default function LodyPage() {
             <span>Lody tajskie · Zawóz</span>
           </span>
           <Link
-            href="/"
+            href="/pl/"
             className="rounded-full border border-[#7a3b52]/20 bg-white/60 px-3 py-1.5 backdrop-blur-sm transition-colors hover:bg-white"
           >
             ← Noclegi Lorenc
@@ -450,7 +450,7 @@ export default function LodyPage() {
               </div>
               <div>
                 Rodzinny biznes obok{" "}
-                <Link href="/" className="underline hover:text-[#e6446e]">
+                <Link href="/pl/" className="underline hover:text-[#e6446e]">
                   Noclegów Jolanty i Adama Lorenc
                 </Link>
                 . Zawóz 78, 38-610 Zawóz.

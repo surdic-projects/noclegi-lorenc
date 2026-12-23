@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { isLocale, type Locale } from "@/lib/site";
+import { site, isLocale, type Locale } from "@/lib/site";
 import { getDictionary, localePath } from "@/lib/i18n";
 import { buildMetadata } from "@/lib/seo";
+import { pageGraph } from "@/lib/json-ld";
+import JsonLd from "@/components/JsonLd";
 import { rooms, attractions } from "@/lib/data";
 import Hero from "@/components/Hero";
 import SectionHeading from "@/components/SectionHeading";
@@ -20,13 +22,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const safe: Locale = isLocale(locale) ? locale : "pl";
-  const dict = getDictionary(safe);
-  return buildMetadata({
-    locale: safe,
-    page: "home",
-    title: dict.seo.homeTitle,
-    description: dict.seo.homeDescription,
-  });
+  return buildMetadata({ locale: safe, page: "home" });
 }
 
 export default async function HomePage({
@@ -40,6 +36,7 @@ export default async function HomePage({
 
   return (
     <>
+      <JsonLd graph={pageGraph(safe, "home")} />
       <Hero locale={safe} />
 
       <section className="bg-sand-100 py-20 sm:py-28">
@@ -131,7 +128,9 @@ export default async function HomePage({
       <section className="bg-sand-100 py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
-            eyebrow="★ 4.9 / 5"
+            eyebrow={`★ ${dict.home.ratingLabel
+              .replace("{value}", site.rating.value.toLocaleString(safe))
+              .replace("{count}", String(site.rating.count))}`}
             title={dict.home.reviewsTitle}
           />
           <div className="mt-14">

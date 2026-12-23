@@ -1,8 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
 import { galleryItems, type GalleryItem } from "@/lib/data";
 import { getDictionary } from "@/lib/i18n";
@@ -14,19 +13,31 @@ export default function GalleryGrid({
   locale,
   limit,
   showFilters = true,
+  priorityCount = 0,
 }: {
   locale: Locale;
   limit?: number;
   showFilters?: boolean;
+  /** How many leading photos are above the fold and should load eagerly. */
+  priorityCount?: number;
 }) {
   const dict = getDictionary(locale);
   const [filter, setFilter] = useState<Filter>("all");
   const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
 
-  const filtered = galleryItems.filter(
-    (i) => filter === "all" || i.category === filter
-  );
+  const filtered = galleryItems.filter((i) => filter === "all" || i.category === filter);
   const items = limit ? filtered.slice(0, limit) : filtered;
+  const open = openIndex !== null ? items[openIndex] : undefined;
+
+  // A native modal <dialog> traps focus, makes the page inert, closes on Escape
+  // and hands focus back to the photo that opened it.
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (open && !dialog.open) dialog.showModal();
+    if (!open && dialog.open) dialog.close();
+  }, [open]);
 
   const filters: { id: Filter; label: string }[] = [
     { id: "all", label: dict.gallery.filters.all },
@@ -44,6 +55,8 @@ export default function GalleryGrid({
           {filters.map((f) => (
             <button
               key={f.id}
+              type="button"
+              aria-pressed={filter === f.id}
               onClick={() => setFilter(f.id)}
               className={`rounded-full px-4 py-2 text-[13px] font-medium transition-colors ${
                 filter === f.id
@@ -59,69 +72,55 @@ export default function GalleryGrid({
 
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 auto-rows-[180px] sm:auto-rows-[220px]">
         {items.map((item, i) => (
-          <motion.button
+          <button
             key={item.src}
-            layout
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.35, delay: (i % 8) * 0.04 }}
+            type="button"
             onClick={() => setOpenIndex(i)}
             className={`group relative overflow-hidden rounded-2xl bg-charcoal-100 ${
-              item.span === "tall"
-                ? "row-span-2"
-                : item.span === "wide"
-                  ? "col-span-2"
-                  : ""
+              item.span === "tall" ? "row-span-2" : item.span === "wide" ? "col-span-2" : ""
             }`}
           >
             <Image
               src={item.src}
               alt={item.alt[locale]}
-              title={item.alt[locale]}
               fill
-              sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
+              priority={filter === "all" && i < priorityCount}
+              sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
               className="object-cover transition-transform duration-500 group-hover:scale-105"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-charcoal-900/40 to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
-          </motion.button>
+          </button>
         ))}
       </div>
 
-      <AnimatePresence>
-        {openIndex !== null && items[openIndex] && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-charcoal-900/90 p-4"
-            onClick={() => setOpenIndex(null)}
-          >
-            <button
-              className="absolute top-6 right-6 text-white hover:text-sand-300"
-              onClick={() => setOpenIndex(null)}
-              aria-label="Close"
-            >
-              <X size={28} />
-            </button>
-            <motion.div
-              initial={{ scale: 0.9, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.9, opacity: 0 }}
-              className="relative max-h-[85vh] w-full max-w-5xl aspect-[3/2]"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <Image
-                src={items[openIndex].src}
-                alt={items[openIndex].alt[locale]}
-                title={items[openIndex].alt[locale]}
-                fill
-                sizes="90vw"
-                className="object-contain"
-              />
-            </motion.div>
-          </motion.div>
+      <dialog
+        ref={dialogRef}
+        aria-label={open?.alt[locale]}
+        onClose={() => setOpenIndex(null)}
+        // Any click closes it: on the photo, the backdrop or the close button.
+        onClick={() => setOpenIndex(null)}
+        className="lightbox m-auto h-[85vh] max-h-none w-[min(64rem,calc(100vw-2rem))] max-w-none bg-transparent p-0"
+      >
+        {open && (
+          <div className="relative h-full w-full">
+            <Image
+              src={open.src}
+              alt={open.alt[locale]}
+              fill
+              sizes="(min-width: 1024px) 64rem, 100vw"
+              className="object-contain"
+            />
+          </div>
         )}
-      </AnimatePresence>
+        <button
+          type="button"
+          autoFocus
+          aria-label={dict.common.close}
+          className="fixed top-5 right-5 rounded-full bg-charcoal-900/60 p-2 text-white hover:text-sand-300"
+        >
+          <X size={28} />
+        </button>
+      </dialog>
     </div>
   );
 }

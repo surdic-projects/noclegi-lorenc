@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { isLocale, type Locale } from "@/lib/site";
 import { getDictionary } from "@/lib/i18n";
 import { buildMetadata } from "@/lib/seo";
+import { pageGraph } from "@/lib/json-ld";
+import JsonLd from "@/components/JsonLd";
 import { attractions } from "@/lib/data";
 import SectionHeading from "@/components/SectionHeading";
 import AttractionCard from "@/components/AttractionCard";
@@ -14,17 +16,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const safe: Locale = isLocale(locale) ? locale : "pl";
-  const dict = getDictionary(safe);
-  return buildMetadata({
-    locale: safe,
-    page: "attractions",
-    title: dict.seo.attractionsTitle,
-    description: dict.seo.attractionsDescription,
-    image: {
-      src: "/photos/house/DJI_0357.JPG",
-      alt: dict.attractions.title,
-    },
-  });
+  return buildMetadata({ locale: safe, page: "attractions" });
 }
 
 export default async function AttractionsPage({
@@ -38,9 +30,11 @@ export default async function AttractionsPage({
 
   return (
     <>
+      <JsonLd graph={pageGraph(safe, "attractions")} />
       <section className="bg-sand-100 pt-36 pb-16 sm:pt-44 sm:pb-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
+            as="h1"
             eyebrow={dict.nav.attractions}
             title={dict.attractions.title}
             subtitle={dict.attractions.lead}

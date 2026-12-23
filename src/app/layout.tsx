@@ -1,13 +1,15 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { site } from "@/lib/site";
-import { fontVariables } from "@/lib/fonts";
 
+// Pass-through root layout. <html> is rendered by [locale]/layout.tsx (so each
+// language is served with its own lang attribute in the static HTML), by
+// (standalone)/layout.tsx for "/" and "/lody/", and by not-found.tsx.
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   applicationName: site.shortName,
   title: {
-    default: "Noclegi Lorenc — Zawóz nad Soliną, Bieszczady",
+    default: `${site.shortName} · Zawóz nad Soliną, Bieszczady`,
     template: `%s · ${site.shortName}`,
   },
   authors: [{ name: site.name, url: site.url }],
@@ -19,38 +21,16 @@ export const metadata: Metadata = {
     telephone: true,
     address: true,
   },
-  referrer: "origin-when-cross-origin",
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-snippet": -1,
-      "max-image-preview": "large",
-      "max-video-preview": -1,
-    },
-  },
+  referrer: "strict-origin-when-cross-origin",
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f6f2ec" },
-    { media: "(prefers-color-scheme: dark)", color: "#1f2a1f" },
-  ],
+  themeColor: "#f6f2ec",
   width: "device-width",
   initialScale: 1,
   colorScheme: "light",
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  return (
-    <html lang={site.defaultLocale} className={fontVariables}>
-      <body>{children}</body>
-    </html>
-  );
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return children;
 }

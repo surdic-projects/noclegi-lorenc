@@ -21,6 +21,9 @@ export const site = {
     lng: 22.441156,
   },
   googleMapsUrl: "https://maps.app.goo.gl/njYfm73cijppzQhv8",
+  // Guest rating as the owners reported it (last updated 2026-09-13). Shown on
+  // the home page and in the JSON-LD; update both numbers together.
+  rating: { value: 4.9, count: 87 },
   defaultLocale: "pl" as const,
   locales: ["pl", "en", "de"] as const,
 };

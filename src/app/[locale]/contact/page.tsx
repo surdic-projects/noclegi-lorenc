@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
-import { Phone, Mail, MapPin, MessageCircle, ArrowRight } from "lucide-react";
+import Image from "next/image";
+import { Phone, Mail, MapPin, MessageCircle, ArrowRight, Navigation } from "lucide-react";
 import { site, isLocale, type Locale } from "@/lib/site";
 import { getDictionary } from "@/lib/i18n";
 import { buildMetadata } from "@/lib/seo";
+import { pageGraph } from "@/lib/json-ld";
+import { asset } from "@/lib/asset";
+import JsonLd from "@/components/JsonLd";
 import SectionHeading from "@/components/SectionHeading";
 
 export async function generateMetadata({
@@ -12,13 +16,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const safe: Locale = isLocale(locale) ? locale : "pl";
-  const dict = getDictionary(safe);
-  return buildMetadata({
-    locale: safe,
-    page: "contact",
-    title: dict.seo.contactTitle,
-    description: dict.seo.contactDescription,
-  });
+  return buildMetadata({ locale: safe, page: "contact" });
 }
 
 export default async function ContactPage({
@@ -52,11 +50,15 @@ export default async function ContactPage({
     },
   ];
 
+  const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${site.geo.lat},${site.geo.lng}`;
+
   return (
     <>
+      <JsonLd graph={pageGraph(safe, "contact")} />
       <section className="bg-sand-100 pt-36 pb-16 sm:pt-44 sm:pb-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
+            as="h1"
             eyebrow={dict.nav.contact}
             title={dict.contact.title}
             subtitle={dict.contact.lead}
@@ -68,12 +70,12 @@ export default async function ContactPage({
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid gap-10 lg:grid-cols-[1.4fr_1fr]">
           <div className="space-y-6">
             <div className="rounded-3xl bg-white p-6 sm:p-8 shadow-soft">
-              <h3
+              <h2
                 className="font-display text-[1.65rem] font-medium text-charcoal-900 leading-tight"
                 style={{ letterSpacing: "-0.02em" }}
               >
                 {dict.contact.howToBookTitle}
-              </h3>
+              </h2>
               <ol className="mt-6 space-y-5">
                 {dict.contact.howToBookSteps.map((step) => (
                   <li key={step.title} className="flex items-start gap-4">
@@ -117,12 +119,12 @@ export default async function ContactPage({
             </div>
 
             <div className="rounded-3xl bg-white p-6 sm:p-8 shadow-soft">
-              <h3
+              <h2
                 className="font-display text-[1.65rem] font-medium text-charcoal-900 leading-tight"
                 style={{ letterSpacing: "-0.02em" }}
               >
                 {dict.contact.practicalTitle}
-              </h3>
+              </h2>
               <dl className="mt-6 divide-y divide-charcoal-100">
                 {dict.contact.practicalItems.map((item) => (
                   <div
@@ -141,12 +143,12 @@ export default async function ContactPage({
 
           <aside className="space-y-5">
             <div className="rounded-3xl bg-forest-900 p-8 text-white shadow-soft">
-              <h3
+              <h2
                 className="font-display text-[1.5rem] font-medium leading-tight"
                 style={{ letterSpacing: "-0.02em" }}
               >
                 {dict.contact.sideTitle}
-              </h3>
+              </h2>
               <ul className="mt-6 space-y-5 text-forest-50/90">
                 <li className="flex items-start gap-3">
                   <Phone size={18} className="mt-0.5 text-sand-300" />
@@ -215,18 +217,42 @@ export default async function ContactPage({
               </ul>
             </div>
 
+            {/* A plain link instead of an embedded Google map: nothing loads from Google until the guest asks for it. */}
             <div className="overflow-hidden rounded-3xl bg-white shadow-soft">
-              <h3 className="px-6 pt-6 font-display text-[1.3rem] font-medium text-charcoal-900 leading-tight">
-                {dict.contact.mapTitle}
-              </h3>
-              <div className="mt-4 aspect-[4/3] w-full">
-                <iframe
-                  title="Mapa Zawóz"
-                  src={`https://www.google.com/maps?q=${site.geo.lat},${site.geo.lng}&z=12&hl=${safe}&output=embed`}
-                  loading="lazy"
-                  className="h-full w-full border-0"
-                  referrerPolicy="no-referrer-when-downgrade"
+              <a
+                href={site.googleMapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group relative block aspect-[4/3] overflow-hidden"
+              >
+                <Image
+                  src={asset("/photos/house/DJI_0368.JPG")}
+                  alt={`${site.shortName}, ${site.address.street}, ${site.address.city}`}
+                  fill
+                  sizes="(min-width: 1024px) 33vw, 100vw"
+                  className="object-cover transition-transform duration-700 group-hover:scale-105"
                 />
+                <span className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full bg-white/95 px-4 py-2 text-[13px] font-semibold text-forest-800 shadow-soft">
+                  <MapPin size={15} />
+                  {dict.contact.openMap}
+                </span>
+              </a>
+              <div className="p-6">
+                <h2 className="font-display text-[1.3rem] font-medium text-charcoal-900 leading-tight">
+                  {dict.contact.mapTitle}
+                </h2>
+                <p className="mt-2 text-[14.5px] text-charcoal-600">
+                  {site.address.street}, {site.address.postal} {site.address.city}, {site.address.region}
+                </p>
+                <a
+                  href={directionsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-4 inline-flex items-center gap-2 rounded-full bg-forest-700 px-5 py-2.5 text-sm font-semibold text-white shadow-soft transition-colors hover:bg-forest-800"
+                >
+                  <Navigation size={15} />
+                  {dict.contact.directions}
+                </a>
               </div>
             </div>
           </aside>
