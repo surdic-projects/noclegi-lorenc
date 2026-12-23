@@ -1,8 +1,8 @@
 # Noclegi Jola i Adam Lorenc — Website
 
-Modern multilingual marketing site for a family-run guesthouse in **Zawóz, Bieszczady, Poland** (4 rooms + 1 family apartment near Lake Solina).
+Multilingual site for a family-run guesthouse in **Zawóz, Bieszczady, Poland** (4 rooms and 2 apartments near Lake Solina), live at [zawoznoclegi.net](https://zawoznoclegi.net).
 
-Built with **Next.js 15 (App Router)**, **React**, **TypeScript**, **Tailwind CSS**, and **Framer Motion**.
+Built with **Next.js 15 (App Router)**, **React**, **TypeScript** and **Tailwind CSS**, exported as static HTML.
 
 ## Quick start
 
@@ -11,37 +11,47 @@ npm install
 npm run dev
 ```
 
-The site runs on http://localhost:3000 and redirects to `/pl` (default locale). Switch to `/en` or `/de` for English and German.
+The site runs on http://localhost:3000 and redirects to `/pl/` (default locale). Switch to `/en/` or `/de/` for English and German. In `npm run dev` photos are served at full size; the resized copies only exist after `npm run images` or `npm run build`.
 
 ## Scripts
 
 | Command | Description |
 | ------- | ----------- |
 | `npm run dev` | Start the dev server |
-| `npm run build` | Production build |
-| `npm run start` | Serve the production build |
+| `npm run images` | Write resized WebP and share images for every photo (see [Photos](#photos)) |
+| `npm run build` | `images`, then the static export into `out/` |
 | `npm run lint` | Lint with Next's ESLint preset |
 
 ## Project structure
 
 ```
-app/
-  layout.tsx               root HTML, fonts, base <head>
-  page.tsx                 redirect to /{defaultLocale}
-  sitemap.ts / robots.ts   SEO basics
+src/app/
+  layout.tsx               shared metadata; each section below renders its own <html lang>
+  not-found.tsx            404 page (Polish)
+  sitemap.ts / robots.ts   generated from lib/seo.ts
+  llms.txt/route.ts        plain-text summary for AI assistants
+  (standalone)/
+    page.tsx               "/" → /pl/ redirect
+    lody/                  Thai ice cream shop page
   [locale]/
-    layout.tsx             nav + footer + JSON-LD per locale
+    layout.tsx             <html lang>, nav, footer, business JSON-LD
     page.tsx               home
-    accommodation/page.tsx 4 rooms + apartment
-    gallery/page.tsx       filterable masonry
-    attractions/page.tsx   Bieszczady highlights
-    pricing/page.tsx       3 pricing tiers + seasons
-    contact/page.tsx       booking form + Google map
-components/                presentational + interactive UI
-lib/
-  site.ts                  site config (phone, email, geo, locales)
+    accommodation/         rooms and apartments
+    gallery/               filterable gallery with lightbox
+    attractions/           Bieszczady highlights
+    pricing/               pricing tiers and seasons
+    contact/               phone, WhatsApp, e-mail, directions
+src/components/            UI; client components only where there is interaction
+src/lib/
+  site.ts                  name, phone, e-mail, address, geo, rating
   data.ts                  rooms, attractions, pricing, gallery, reviews
-  i18n.ts                  PL / EN / DE dictionaries
+  i18n.ts                  PL / EN / DE copy, including every page title and description
+  seo.ts                   page registry, titles, canonical/hreflang metadata
+  json-ld.ts               structured data (LodgingBusiness, rooms, breadcrumbs)
+  fonts.ts                 Inter and Fraunces via next/font (self-hosted)
+  images.ts, image-*.ts    photo variants, see Photos
+scripts/optimize-images.mjs  photo resizing (sharp)
+docs/                      SEO audit and hosting (Cloudflare) notes
 ```
 
 ## Editing content
@@ -50,25 +60,26 @@ All copy is centralized — no need to touch the pages to change wording or pric
 
 | What you want to change | Edit |
 | ----------------------- | ---- |
-| Phone, e-mail, address, geo coordinates | `lib/site.ts` |
-| Room names / descriptions / amenities / price | `lib/data.ts` → `rooms` |
-| Attractions | `lib/data.ts` → `attractions` |
-| Pricing tiers and seasonal info | `lib/data.ts` → `pricingTiers`, `seasonalPricing` |
-| Gallery photos | `lib/data.ts` → `galleryItems` |
-| Guest reviews | `lib/data.ts` → `reviews` |
-| Any UI copy / labels / hero text | `lib/i18n.ts` (per locale) |
+| Phone, e-mail, address, geo coordinates | `src/lib/site.ts` |
+| Guest rating (shown on the home page and in search results) | `src/lib/site.ts` → `rating`, both numbers together |
+| Room names / descriptions / amenities / price | `src/lib/data.ts` → `rooms` |
+| Attractions | `src/lib/data.ts` → `attractions` |
+| Pricing tiers and seasonal info | `src/lib/data.ts` → `pricingTiers`, `seasonalPricing` |
+| Gallery photos | `src/lib/data.ts` → `galleryItems` |
+| Guest reviews | `src/lib/data.ts` → `reviews` |
+| Any UI copy / labels / hero text | `src/lib/i18n.ts` (per locale) |
+| Page titles and descriptions (Google results) | `src/lib/i18n.ts` → `seo`; `{price}`, `{aptPrice}` and `{phone}` are filled in from the data |
 
-### Replacing placeholder photos
+Prices in titles, descriptions and structured data come from `rooms`, so changing a price there updates them everywhere.
 
-Every image currently uses Unsplash via `https://images.unsplash.com/...`. To replace them with real photos:
+### Photos
 
-1. Drop final photos into `public/photos/` (e.g. `public/photos/rooms/fir-1.jpg`).
-2. In `lib/data.ts` swap the Unsplash URL for the local path: `image: "/photos/rooms/fir-1.jpg"`.
-3. Optionally remove `images.unsplash.com` from `next.config.ts` once no Unsplash URL remains.
+Put photos in `public/photos/` and reference them as `/photos/...` in `src/lib/data.ts`. Every page uses `next/image`, and a custom loader (`src/lib/image-loader.ts`) points it at resized copies that `npm run images` writes to `public/_img/` (git-ignored, regenerated by every build):
 
-### Replacing the placeholder phone numbers
+- WebP at 384, 640, 828, 1200 and 1920 px wide, quality 72 (`src/lib/image-config.json`);
+- a 1200×630 JPEG per photo for link previews (WhatsApp, Facebook, Google).
 
-Update `phone`, `phoneRaw`, `whatsapp`, `whatsappRaw`, and `email` in `lib/site.ts`.
+Only new or changed photos are processed. Without this step a phone would download the 4–8 MB originals.
 
 ## Internationalisation
 
@@ -82,14 +93,15 @@ To add a fourth language, extend `site.locales`, add the new entries in `lib/i18
 
 ## SEO
 
-- Per-page `generateMetadata()` (title, description, OG, canonical, hreflang)
-- JSON-LD `LodgingBusiness` in `components/StructuredData.tsx` (rendered in every locale layout)
-- Auto-generated `sitemap.xml` and `robots.txt`
-- Primary keywords already targeted in copy: *noclegi Zawóz, noclegi Solina, pokoje nad Soliną, apartament Zawóz, noclegi Bieszczady, accommodation Lake Solina, Unterkunft Solina, Urlaub Bieszczady*
+- Every page calls `buildMetadata()` from `src/lib/seo.ts`: title (`<query> · Noclegi Lorenc`), description, canonical and hreflang (always with a trailing slash, as GitHub Pages serves them), Open Graph image.
+- Structured data in `src/lib/json-ld.ts`: `LodgingBusiness` with address, geo, prices, check-in/out and rating on every page; rooms, breadcrumbs and page type per page.
+- `sitemap.xml` (with images), `robots.txt` and `llms.txt` are generated from the same page list.
+- To add a page, add it to `PAGES` in `src/lib/seo.ts` and its title and description to `seo` in `src/lib/i18n.ts`.
+- The audit, with what was changed and what is still open, is in [docs/seo-audit.md](docs/seo-audit.md).
 
-## Booking form
+## Booking
 
-The form (`components/BookingForm.tsx`) opens the user's mail client with a pre-filled inquiry to `site.email` (currently `noclegilorenc@gmail.com`). When you have a backend or service like Resend, Formspree, or Plunk, replace the `onSubmit` body with a `fetch('/api/inquiry', ...)` call.
+There is no booking form: the contact page offers phone, WhatsApp and e-mail (`site.email`).
 
 ## Deployment
 
@@ -111,12 +123,17 @@ NEXT_PUBLIC_BASE_PATH="" npm run build
 npx serve out
 ```
 
-The build writes 21 prerendered routes plus `sitemap.xml` and `robots.txt` into `out/`. No server, database, or env vars are needed at runtime.
+The build writes every page plus `sitemap.xml`, `robots.txt` and `llms.txt` into `out/`. No server, database, or env vars are needed at runtime.
+
+### Cloudflare
+
+The domain runs through Cloudflare, which is the only place to set HTTPS redirects, HSTS, security headers and cache lifetimes (GitHub Pages can't). The settings are in [docs/cloudflare.md](docs/cloudflare.md).
 
 ## Tech notes
 
 - Next.js 15 App Router, server components by default
-- Client components only where interaction is needed (nav, form, gallery lightbox, motion)
+- Client components only where there is interaction: navigation, language switcher, gallery lightbox, cookie banner, scroll reveal
 - Tailwind theme extends a custom palette (`forest`, `lake`, `sand`, `charcoal`) and two font stacks (`sans`, `display`)
-- Fonts loaded from Google Fonts in `app/layout.tsx` — swap to `next/font` for offline builds
-- All animations are `Framer Motion` with `viewport={{ once: true }}` to keep things lightweight
+- Fonts are self-hosted by `next/font` (`src/lib/fonts.ts`): no request to Google, which matters for GDPR
+- Animation is CSS only. `components/Reveal.tsx` fades in cards that are still below the fold once the page is interactive; content is always in the HTML, and shown as is without JavaScript, with reduced motion and in print
+- Google Analytics (`NEXT_PUBLIC_GA_ID`) loads only after the visitor accepts cookies
