@@ -249,9 +249,6 @@ export const rooms: Room[] = [
   },
 ];
 
-const unsplash = (id: string) =>
-  `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1600&q=80`;
-
 export type Attraction = {
   slug: string;
   title: Translated;
@@ -351,7 +348,7 @@ export const attractions: Attraction[] = [
       en: "5 min walk",
       de: "5 Min. zu Fuß",
     },
-    image: unsplash("photo-1553284965-83fd3e82fa5a"),
+    image: "/photos/attractions/jazda-konna.jpg",
     tag: { pl: "Natura", en: "Nature", de: "Natur" },
   },
   {
